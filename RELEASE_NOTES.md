@@ -1,6 +1,7 @@
 ## Gym Trainer 1.1.1
 
 - Rotating the device during plan setup preserves unsaved selections, including whether to use a program preset.
+- Check for signed updates from Settings without a GitHub account.
 
 ## Gym Trainer 1.1.0
 

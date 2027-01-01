@@ -27,23 +27,17 @@ Run the Android journal persistence tests on a disposable API 36 emulator with `
 
 ## Personal GitHub releases
 
-1. Create a **private** repository using the personal account, suggested `Shubh-Pandiya/gym-trainer`. Import this source (not the preview APK, personal logs, or signing material). Make sure Actions are enabled. No repository, tag, or release is created by the local build.
-2. Create **a new dedicated key** outside the source tree. Keep the keystore and its passwords in secure backups under your control; losing the key prevents future APKs from updating existing installations. Never reuse another app’s key, commit a key, or paste passwords into shell history.
+Stable APKs are published at [Shubh-Pandiya/gym-trainer Releases](https://github.com/Shubh-Pandiya/gym-trainer/releases/latest). Install the production APK on Android 16 or later. Android may ask you to permit installs from your browser.
 
-   ```sh
-   keytool -genkeypair -keystore /secure/path/gym-trainer.jks -storetype JKS \
-     -alias gym-trainer -keyalg RSA -keysize 4096 -validity 10000
-   ```
+**Settings → App updates** checks the public GitHub release without an account or token. The app compares build codes and verifies the download's digest, size, package, version, and signer. Tap to download, then confirm installation in Android. The app does not poll in the background or install silently. An in-place update with the same production signing key keeps your journal.
 
-3. In that personal repository’s Actions secrets, set `GYM_KEYSTORE_BASE64` (base64 of the keystore file, not encryption), `GYM_STORE_PASSWORD`, `GYM_KEY_ALIAS`, and `GYM_KEY_PASSWORD`. The workflow materializes the keystore only during the build, verifies the signed APK, then uploads it. Restrict tag creation and release workflow edits to trusted contributors.
-4. Leave the optional Actions variable `GYM_UPDATE_REPO` unset for private-only distribution. Update `RELEASE_NOTES.md` for each version. Push a tag such as `v1.1.1-build.4`. Each subsequent tag must increase the numeric build code, independent of the human-readable version. The workflow attaches `gym-trainer-4.apk` and publishes the release in the source repository. Do not overwrite previously shipped artifacts.
-5. For **private** releases, sign in to personal GitHub in a browser, open the repository’s Releases page, and download the APK. The workflow configures a shortcut to that page in Settings. Android may ask you to permit installs from your browser. Confirm the installation and enter the app normally; Android will preserve logs if the signing key and package match. No GitHub token belongs in the APK. A private GitHub repo by itself does not support anonymous in-app update discovery or APK downloads.
+### Publishing a release
 
-### Optional public APK feed
+1. Keep the existing production signing key outside the repository, with the key and passwords backed up securely. Never commit signing material or put a GitHub token in the app. Losing the production key prevents in-place updates.
+2. Update `RELEASE_NOTES.md` and build a production APK with `./gradlew :app:testDebugUnitTest :app:assembleRelease -PgymVersionName=<version> -PgymVersionCode=<code> -PgymUpdateRepo=Shubh-Pandiya/gym-trainer` (replace the placeholders with the new values). Increase the numeric build code with each release. Sign locally with the production key and verify the APK with `apksigner verify --print-certs`.
+3. Push `v<version>-build.<code>` using the personal GitHub account. Attach the signed APK as `gym-trainer-<code>.apk` to a stable GitHub release and mark it latest. For example, release `v1.1.1-build.4` contains `gym-trainer-4.apk`. Do not replace previously shipped artifacts.
 
-Only if you explicitly want the APK to be publicly downloadable, create a **separate** public releases repository; private source can remain private. In the private repo, set the Actions variable `GYM_UPDATE_REPO` to that feed’s `owner/repo` before the first opt-in build. For each signed release, manually publish the same stable tag (e.g. `v1.1.1-build.4`) and unchanged signed `gym-trainer-4.apk` in the public feed and make it the latest release. The workflow does not copy anything publicly.
-
-Settings → App updates then checks GitHub’s latest stable release over HTTPS, compares numeric build codes, and verifies GitHub’s asset digest, APK size, package, version and signer before allowing Android to open the installer. The user confirms download and installation; there is no silent update or background polling. GitHub rate limits or missing digests are shown as errors. The private/manual path still works when no public feed is configured.
+The tag-triggered release workflow is disabled while releases are signed locally. If switching to the workflow, it expects the repository variable `GYM_UPDATE_REPO` and signing secrets `GYM_KEYSTORE_BASE64`, `GYM_STORE_PASSWORD`, `GYM_KEY_ALIAS`, and `GYM_KEY_PASSWORD`. Leave the feed unset only for a private build that uses the browser shortcut instead.
 
 ## Training and data notes
 
