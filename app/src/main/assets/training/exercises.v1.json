@@ -1,0 +1,3621 @@
+{
+  "schema_version": 1,
+  "muscles": [
+    {
+      "id": "pec-major",
+      "label": "Pectoralis major",
+      "group": "chest"
+    },
+    {
+      "id": "lats",
+      "label": "Latissimus dorsi",
+      "group": "back"
+    },
+    {
+      "id": "mid-back",
+      "label": "Rhomboids and middle trapezius",
+      "group": "back"
+    },
+    {
+      "id": "lower-traps",
+      "label": "Lower trapezius",
+      "group": "back"
+    },
+    {
+      "id": "front-delts",
+      "label": "Anterior deltoids",
+      "group": "shoulders"
+    },
+    {
+      "id": "side-delts",
+      "label": "Lateral deltoids",
+      "group": "shoulders"
+    },
+    {
+      "id": "rear-delts",
+      "label": "Posterior deltoids",
+      "group": "shoulders"
+    },
+    {
+      "id": "external-rotators",
+      "label": "Shoulder external rotators",
+      "group": "shoulders"
+    },
+    {
+      "id": "biceps",
+      "label": "Biceps brachii",
+      "group": "arms"
+    },
+    {
+      "id": "brachialis",
+      "label": "Brachialis",
+      "group": "arms"
+    },
+    {
+      "id": "brachioradialis",
+      "label": "Brachioradialis",
+      "group": "arms"
+    },
+    {
+      "id": "triceps",
+      "label": "Triceps brachii",
+      "group": "arms"
+    },
+    {
+      "id": "quadriceps",
+      "label": "Quadriceps",
+      "group": "quads"
+    },
+    {
+      "id": "hamstrings",
+      "label": "Hamstrings",
+      "group": "hamstrings"
+    },
+    {
+      "id": "glute-max",
+      "label": "Gluteus maximus",
+      "group": "glutes"
+    },
+    {
+      "id": "glute-med",
+      "label": "Gluteus medius and minimus",
+      "group": "glutes"
+    },
+    {
+      "id": "adductors",
+      "label": "Hip adductors",
+      "group": "glutes"
+    },
+    {
+      "id": "gastrocnemius",
+      "label": "Gastrocnemius",
+      "group": "calves"
+    },
+    {
+      "id": "soleus",
+      "label": "Soleus",
+      "group": "calves"
+    },
+    {
+      "id": "abs",
+      "label": "Rectus abdominis",
+      "group": "core"
+    },
+    {
+      "id": "obliques",
+      "label": "Obliques",
+      "group": "core"
+    },
+    {
+      "id": "erectors",
+      "label": "Spinal erectors",
+      "group": "core"
+    },
+    {
+      "id": "deep-core",
+      "label": "Deep abdominal wall",
+      "group": "core"
+    }
+  ],
+  "gear": [
+    {
+      "id": "dumbbells",
+      "label": "Dumbbells"
+    },
+    {
+      "id": "bench",
+      "label": "Stable exercise bench"
+    },
+    {
+      "id": "barbell",
+      "label": "Barbell and plates"
+    },
+    {
+      "id": "rack-safeties",
+      "label": "Rack with adjustable safety catches"
+    },
+    {
+      "id": "cable",
+      "label": "Cable station"
+    },
+    {
+      "id": "lat-machine",
+      "label": "Lat pulldown station"
+    },
+    {
+      "id": "leg-press",
+      "label": "Leg press machine"
+    },
+    {
+      "id": "leg-curl",
+      "label": "Seated leg curl machine"
+    },
+    {
+      "id": "leg-extension",
+      "label": "Leg extension machine"
+    },
+    {
+      "id": "calf-machine",
+      "label": "Standing calf machine"
+    },
+    {
+      "id": "pullup-bar",
+      "label": "Rated, securely mounted pull-up bar"
+    },
+    {
+      "id": "chair",
+      "label": "Sturdy non-rolling chair"
+    },
+    {
+      "id": "counter",
+      "label": "Fixed sturdy counter"
+    },
+    {
+      "id": "wall",
+      "label": "Wall for balance"
+    },
+    {
+      "id": "sliders",
+      "label": "Exercise sliders and suitable floor"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "bench",
+      "name": "Dumbbell bench press",
+      "group": "chest",
+      "pattern": "press",
+      "primary_muscles": [
+        "pec-major"
+      ],
+      "secondary_muscles": [
+        "front-delts",
+        "triceps"
+      ],
+      "gear": [
+        "dumbbells",
+        "bench"
+      ],
+      "form": [
+        "Plant feet and steady your shoulder blades",
+        "Lower the weights toward mid-chest with wrists over elbows",
+        "Press up without bouncing"
+      ],
+      "mistakes": [
+        "Flaring elbows straight out",
+        "Bouncing or folding wrists back"
+      ],
+      "regression": "Use the floor press or lighter dumbbells.",
+      "progression": "Add the smallest load increment once all sets meet the target.",
+      "alternatives": [
+        "floor-press",
+        "pushup",
+        "incline-db-press",
+        "barbell-bench"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "floor-press",
+      "name": "Dumbbell floor press",
+      "group": "chest",
+      "pattern": "press",
+      "primary_muscles": [
+        "pec-major"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "front-delts"
+      ],
+      "gear": [
+        "dumbbells"
+      ],
+      "form": [
+        "Lie with knees bent and wrists over elbows",
+        "Lower until upper arms touch lightly",
+        "Press without lifting your hips"
+      ],
+      "mistakes": [
+        "Bouncing elbows off the floor",
+        "Lifting hips for leverage"
+      ],
+      "regression": "Reduce the load or use a counter push-up.",
+      "progression": "Pause briefly on the floor without relaxing, then increase load.",
+      "alternatives": [
+        "bench",
+        "pushup",
+        "incline-db-press",
+        "barbell-bench"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "pushup",
+      "name": "Push-up",
+      "group": "chest",
+      "pattern": "press",
+      "primary_muscles": [
+        "pec-major"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "front-delts",
+        "abs"
+      ],
+      "gear": [],
+      "form": [
+        "Place hands just outside shoulders and brace",
+        "Lower chest between hands as one unit",
+        "Push the floor away while hips and ribs rise together"
+      ],
+      "mistakes": [
+        "Sagging hips",
+        "Cutting range or flaring elbows to finish"
+      ],
+      "regression": "Use a fixed counter for incline push-ups.",
+      "progression": "Move to a lower incline, then use full-range floor reps or a pause.",
+      "alternatives": [
+        "bench",
+        "floor-press",
+        "incline-db-press",
+        "barbell-bench"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 120,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "incline-db-press",
+      "name": "Incline dumbbell press",
+      "group": "chest",
+      "pattern": "press",
+      "primary_muscles": [
+        "pec-major"
+      ],
+      "secondary_muscles": [
+        "front-delts",
+        "triceps"
+      ],
+      "gear": [
+        "dumbbells",
+        "bench"
+      ],
+      "form": [
+        "Set a stable adjustable bench to a low incline",
+        "Lower dumbbells toward the upper chest with wrists stacked",
+        "Press upward without rolling shoulders forward"
+      ],
+      "mistakes": [
+        "Setting the bench almost upright",
+        "Dropping elbows beyond a comfortable range"
+      ],
+      "regression": "Use a shallower incline or a floor press.",
+      "progression": "Add load in small steps while keeping the same bench angle.",
+      "alternatives": [
+        "bench",
+        "floor-press",
+        "pushup",
+        "barbell-bench"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "barbell-bench",
+      "name": "Barbell bench press",
+      "group": "chest",
+      "pattern": "press",
+      "primary_muscles": [
+        "pec-major"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "front-delts"
+      ],
+      "gear": [
+        "barbell",
+        "bench",
+        "rack-safeties"
+      ],
+      "form": [
+        "Set safeties to catch the bar and verify the height before loading",
+        "Plant feet and lower the bar to a comfortable mid-chest touch",
+        "Press smoothly and finish with arms steady"
+      ],
+      "mistakes": [
+        "Bouncing the bar",
+        "Training near failure without effective safeties or a competent spotter"
+      ],
+      "regression": "Use a light training bar or dumbbell floor press.",
+      "progression": "Add a small increment after clean sets; avoid forced reps.",
+      "alternatives": [
+        "bench",
+        "floor-press",
+        "pushup",
+        "incline-db-press"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "pulldown",
+      "name": "Lat pulldown",
+      "group": "back",
+      "pattern": "pull",
+      "primary_muscles": [
+        "lats"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "mid-back"
+      ],
+      "gear": [
+        "lat-machine"
+      ],
+      "form": [
+        "Adjust the thigh pad and sit tall",
+        "Drive elbows toward ribs with the handle in front",
+        "Control the return to a comfortable reach"
+      ],
+      "mistakes": [
+        "Pulling behind the neck",
+        "Rocking backward to move the load"
+      ],
+      "regression": "Reduce the load and use a comfortable grip.",
+      "progression": "Add a small load increment without changing torso angle.",
+      "alternatives": [
+        "pullup",
+        "row",
+        "chest-supported-row",
+        "prone-w"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "row",
+      "name": "One-arm dumbbell row",
+      "group": "back",
+      "pattern": "pull",
+      "primary_muscles": [
+        "lats",
+        "mid-back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "rear-delts"
+      ],
+      "gear": [
+        "dumbbells",
+        "chair"
+      ],
+      "form": [
+        "Brace your free hand on a sturdy support",
+        "Drive your elbow toward your hip without turning your chest",
+        "Lower until the arm reaches comfortably"
+      ],
+      "mistakes": [
+        "Twisting the torso",
+        "Jerking the weight off the bottom"
+      ],
+      "regression": "Use a lighter weight and a higher stable support.",
+      "progression": "Pause at the top or add the smallest available weight.",
+      "alternatives": [
+        "pulldown",
+        "pullup",
+        "chest-supported-row",
+        "prone-w"
+      ],
+      "unit": "reps",
+      "per_side": true,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "prone-w",
+      "name": "Prone W raise",
+      "group": "back",
+      "pattern": "pull",
+      "primary_muscles": [
+        "mid-back",
+        "lower-traps"
+      ],
+      "secondary_muscles": [
+        "rear-delts",
+        "external-rotators"
+      ],
+      "gear": [],
+      "form": [
+        "Lie face down with arms in a W and neck neutral",
+        "Lift hands and elbows slightly while drawing shoulder blades together",
+        "Lower without extending your back"
+      ],
+      "mistakes": [
+        "Arching the lower back",
+        "Lifting the head to create range"
+      ],
+      "regression": "Draw the shoulder blades together with hands resting on the floor.",
+      "progression": "Use a controlled pause; choose a loaded row for progressive pulling when gear permits.",
+      "alternatives": [
+        "pulldown",
+        "pullup",
+        "row",
+        "chest-supported-row",
+        "reverse-fly"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 2,
+          "low": 6,
+          "high": 15,
+          "rest_seconds": 75,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 75,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "chest-supported-row",
+      "name": "Chest-supported dumbbell row",
+      "group": "back",
+      "pattern": "pull",
+      "primary_muscles": [
+        "mid-back",
+        "lats"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "rear-delts"
+      ],
+      "gear": [
+        "dumbbells",
+        "bench"
+      ],
+      "form": [
+        "Lie chest-down on a stable incline bench with feet planted",
+        "Pull elbows back without lifting your chest",
+        "Lower the weights with a controlled reach"
+      ],
+      "mistakes": [
+        "Bouncing the chest off the pad",
+        "Shrugging to lift higher"
+      ],
+      "regression": "Use lighter weights and a neutral grip.",
+      "progression": "Add a top pause before stepping up load.",
+      "alternatives": [
+        "pulldown",
+        "pullup",
+        "row",
+        "prone-w",
+        "reverse-fly"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "pullup",
+      "name": "Pull-up",
+      "group": "back",
+      "pattern": "pull",
+      "primary_muscles": [
+        "lats"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "brachialis",
+        "mid-back"
+      ],
+      "gear": [
+        "pullup-bar"
+      ],
+      "form": [
+        "Grip a secure bar and begin with a comfortable overhead reach",
+        "Drive elbows down and rise without kicking",
+        "Lower under control to the starting reach"
+      ],
+      "mistakes": [
+        "Kipping to finish",
+        "Cranking the chin over the bar by jutting the neck"
+      ],
+      "regression": "Use a lat pulldown to build strength with adjustable load.",
+      "progression": "Add reps before trying a controlled top pause.",
+      "alternatives": [
+        "pulldown",
+        "row",
+        "chest-supported-row",
+        "prone-w"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 120,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "cable-raise",
+      "name": "Cable lateral raise",
+      "group": "shoulders",
+      "pattern": "delt",
+      "primary_muscles": [
+        "side-delts"
+      ],
+      "secondary_muscles": [
+        "lower-traps"
+      ],
+      "gear": [
+        "cable"
+      ],
+      "form": [
+        "Set a low pulley and stand clear of the stack",
+        "With a soft elbow lift your arm out and slightly forward",
+        "Return slowly without resting the stack"
+      ],
+      "mistakes": [
+        "Shrugging to finish",
+        "Leaning away to rush reps"
+      ],
+      "regression": "Lower the weight and shorten to a comfortable arc.",
+      "progression": "Add reps before moving up the stack.",
+      "alternatives": [
+        "lateral-raise"
+      ],
+      "unit": "reps",
+      "per_side": true,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "lateral-raise",
+      "name": "Dumbbell lateral raise",
+      "group": "shoulders",
+      "pattern": "delt",
+      "primary_muscles": [
+        "side-delts"
+      ],
+      "secondary_muscles": [
+        "lower-traps"
+      ],
+      "gear": [
+        "dumbbells"
+      ],
+      "form": [
+        "Stand tall holding weights by your sides",
+        "Lead with soft elbows and lift slightly forward of your sides",
+        "Lower without swinging"
+      ],
+      "mistakes": [
+        "Heaving with the legs",
+        "Forcing the arms above a comfortable height"
+      ],
+      "regression": "Use very light dumbbells or practice without load.",
+      "progression": "Pause briefly near the top before adding weight.",
+      "alternatives": [
+        "cable-raise"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "pike",
+      "name": "Pike push-up",
+      "group": "shoulders",
+      "pattern": "delt",
+      "primary_muscles": [
+        "front-delts"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "side-delts",
+        "lower-traps"
+      ],
+      "gear": [],
+      "form": [
+        "Raise hips and bend knees as needed",
+        "Lower the top of your head toward the space ahead of your hands",
+        "Press the floor away without resting on your head"
+      ],
+      "mistakes": [
+        "Dropping hips into a standard push-up",
+        "Driving the head into the floor"
+      ],
+      "regression": "Use a fixed counter to elevate the hands and shorten range.",
+      "progression": "Shift more weight onto your arms while preserving control.",
+      "alternatives": [
+        "db-overhead"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 120,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "db-overhead",
+      "name": "Dumbbell overhead press",
+      "group": "shoulders",
+      "pattern": "delt",
+      "primary_muscles": [
+        "front-delts",
+        "side-delts"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "lower-traps"
+      ],
+      "gear": [
+        "dumbbells"
+      ],
+      "form": [
+        "Start with weights near shoulders and ribs over hips",
+        "Press overhead through a comfortable path",
+        "Return to shoulder height with control"
+      ],
+      "mistakes": [
+        "Arching the lower back for range",
+        "Pressing unevenly to finish"
+      ],
+      "regression": "Use lighter dumbbells and a neutral grip.",
+      "progression": "Increase load gradually without changing rib position.",
+      "alternatives": [
+        "pike"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "reverse-fly",
+      "name": "Dumbbell reverse fly",
+      "group": "shoulders",
+      "pattern": "delt",
+      "primary_muscles": [
+        "rear-delts"
+      ],
+      "secondary_muscles": [
+        "mid-back"
+      ],
+      "gear": [
+        "dumbbells"
+      ],
+      "form": [
+        "Hinge at the hips with soft knees",
+        "Sweep softly bent arms outward",
+        "Lower while keeping the torso still"
+      ],
+      "mistakes": [
+        "Swinging upright during the lift",
+        "Turning the movement into a row"
+      ],
+      "regression": "Use less weight and a smaller comfortable arc.",
+      "progression": "Pause briefly near the top before adding load.",
+      "alternatives": [
+        "prone-w",
+        "chest-supported-row"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "cable-extension",
+      "name": "Cable triceps pressdown",
+      "group": "arms",
+      "pattern": "arm",
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [],
+      "gear": [
+        "cable"
+      ],
+      "form": [
+        "Grip the handle with elbows near your sides",
+        "Extend elbows without hinging over the handle",
+        "Let elbows bend under control"
+      ],
+      "mistakes": [
+        "Leaning bodyweight into the handle",
+        "Moving upper arms back and forth"
+      ],
+      "regression": "Choose a lighter setting and a handle you can grip comfortably.",
+      "progression": "Increase reps first, then add a small amount of load.",
+      "alternatives": [
+        "close-pushup",
+        "overhead-triceps"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "curl",
+      "name": "Dumbbell curl",
+      "group": "arms",
+      "pattern": "arm",
+      "primary_muscles": [
+        "biceps",
+        "brachialis"
+      ],
+      "secondary_muscles": [],
+      "gear": [
+        "dumbbells"
+      ],
+      "form": [
+        "Stand tall with palms forward",
+        "Bend elbows without driving them ahead",
+        "Lower until arms reach comfortably"
+      ],
+      "mistakes": [
+        "Leaning back to start",
+        "Dropping weights on the way down"
+      ],
+      "regression": "Use lighter dumbbells.",
+      "progression": "Slow the lowering or take the next small load increase.",
+      "alternatives": [
+        "hammer-curl"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "close-pushup",
+      "name": "Close-grip incline push-up",
+      "group": "arms",
+      "pattern": "arm",
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "pec-major",
+        "front-delts"
+      ],
+      "gear": [
+        "counter"
+      ],
+      "form": [
+        "Place hands around shoulder-width on a fixed counter",
+        "Keep your body long and lower with elbows near ribs",
+        "Press away without letting hips drift"
+      ],
+      "mistakes": [
+        "Forcing hands into an uncomfortable narrow position",
+        "Bending at the waist"
+      ],
+      "regression": "Use a higher fixed support or shorten range.",
+      "progression": "Move to a lower stable incline or close-grip floor push-up.",
+      "alternatives": [
+        "cable-extension",
+        "overhead-triceps"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 120,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "hammer-curl",
+      "name": "Dumbbell hammer curl",
+      "group": "arms",
+      "pattern": "arm",
+      "primary_muscles": [
+        "brachialis",
+        "brachioradialis"
+      ],
+      "secondary_muscles": [
+        "biceps"
+      ],
+      "gear": [
+        "dumbbells"
+      ],
+      "form": [
+        "Stand with palms facing each other",
+        "Curl without letting elbows swing forward",
+        "Lower slowly with the same grip"
+      ],
+      "mistakes": [
+        "Swinging the torso",
+        "Bending the wrist toward the thumb"
+      ],
+      "regression": "Use a lighter pair or work one arm at a time.",
+      "progression": "Add clean reps before increasing load.",
+      "alternatives": [
+        "curl"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "overhead-triceps",
+      "name": "Dumbbell overhead triceps extension",
+      "group": "arms",
+      "pattern": "arm",
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [],
+      "gear": [
+        "dumbbells"
+      ],
+      "form": [
+        "Hold one dumbbell securely overhead with both hands",
+        "Bend elbows to lower it behind your head through comfortable range",
+        "Straighten elbows without flaring your ribs"
+      ],
+      "mistakes": [
+        "Allowing the weight to drop into the stretch",
+        "Using back extension to finish"
+      ],
+      "regression": "Use a lighter dumbbell or switch to a pressdown.",
+      "progression": "Add reps before choosing a small load increase.",
+      "alternatives": [
+        "cable-extension",
+        "close-pushup"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "leg-press",
+      "name": "Leg press",
+      "group": "quads",
+      "pattern": "squat",
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "glute-max",
+        "adductors"
+      ],
+      "gear": [
+        "leg-press"
+      ],
+      "form": [
+        "Check machine stops and plant your whole foot",
+        "Lower until just before your pelvis lifts off the pad",
+        "Push evenly without snapping the knees straight"
+      ],
+      "mistakes": [
+        "Letting hips tuck off the pad",
+        "Driving through toes only"
+      ],
+      "regression": "Use less load and a slightly shorter depth.",
+      "progression": "Add load while keeping depth and foot pressure consistent.",
+      "alternatives": [
+        "goblet",
+        "chair-squat",
+        "back-squat",
+        "split-squat",
+        "loaded-split-squat",
+        "leg-extension"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "goblet",
+      "name": "Goblet squat",
+      "group": "quads",
+      "pattern": "squat",
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "glute-max",
+        "adductors",
+        "abs"
+      ],
+      "gear": [
+        "dumbbells"
+      ],
+      "form": [
+        "Hold one dumbbell close to your chest",
+        "Sit between your hips with knees following toes",
+        "Stand through the whole foot"
+      ],
+      "mistakes": [
+        "Heels lifting",
+        "Dropping faster than you can control"
+      ],
+      "regression": "Practice a chair squat with no load.",
+      "progression": "Increase load or use a brief pause at a consistent depth.",
+      "alternatives": [
+        "leg-press",
+        "chair-squat",
+        "back-squat",
+        "split-squat",
+        "loaded-split-squat",
+        "leg-extension"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "chair-squat",
+      "name": "Chair squat",
+      "group": "quads",
+      "pattern": "squat",
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "glute-max",
+        "adductors"
+      ],
+      "gear": [
+        "chair"
+      ],
+      "form": [
+        "Place a sturdy non-rolling chair against a wall",
+        "Sit back until you lightly touch the seat",
+        "Stand without rocking or pushing off with hands"
+      ],
+      "mistakes": [
+        "Dropping onto the chair",
+        "Letting knees collapse inward"
+      ],
+      "regression": "Use a higher stable seat or light hand support.",
+      "progression": "Reduce reliance on the chair or progress to a split squat.",
+      "alternatives": [
+        "leg-press",
+        "goblet",
+        "back-squat",
+        "split-squat",
+        "loaded-split-squat",
+        "leg-extension"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 120,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "back-squat",
+      "name": "Barbell back squat",
+      "group": "quads",
+      "pattern": "squat",
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "glute-max",
+        "adductors",
+        "erectors"
+      ],
+      "gear": [
+        "barbell",
+        "rack-safeties"
+      ],
+      "form": [
+        "Set the rack safeties just below your planned depth and test them unloaded",
+        "Brace and descend with knees tracking naturally over your feet",
+        "Drive up with balanced pressure across both feet"
+      ],
+      "mistakes": [
+        "Setting safeties too low to help",
+        "Increasing depth by losing balance or control"
+      ],
+      "regression": "Start with a goblet squat or an unloaded training bar.",
+      "progression": "Increase load in small steps after consistent reps at the same depth.",
+      "alternatives": [
+        "leg-press",
+        "goblet",
+        "chair-squat",
+        "split-squat",
+        "loaded-split-squat",
+        "leg-extension"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "split-squat",
+      "name": "Split squat",
+      "group": "quads",
+      "pattern": "squat",
+      "primary_muscles": [
+        "quadriceps",
+        "glute-max"
+      ],
+      "secondary_muscles": [
+        "glute-med",
+        "adductors"
+      ],
+      "gear": [],
+      "form": [
+        "Set a staggered stance wide enough for balance",
+        "Lower both knees while keeping the front foot planted",
+        "Push through the front foot and repeat before switching sides"
+      ],
+      "mistakes": [
+        "Standing on a tightrope-width stance",
+        "Pushing mainly from the back foot"
+      ],
+      "regression": "Use light hand support and shorten the depth.",
+      "progression": "Add dumbbells once you can balance at the full comfortable depth.",
+      "alternatives": [
+        "leg-press",
+        "goblet",
+        "chair-squat",
+        "back-squat",
+        "loaded-split-squat",
+        "leg-extension"
+      ],
+      "unit": "reps",
+      "per_side": true,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 120,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "loaded-split-squat",
+      "name": "Dumbbell split squat",
+      "group": "quads",
+      "pattern": "squat",
+      "primary_muscles": [
+        "quadriceps",
+        "glute-max"
+      ],
+      "secondary_muscles": [
+        "glute-med",
+        "adductors"
+      ],
+      "gear": [
+        "dumbbells"
+      ],
+      "form": [
+        "Hold dumbbells at your sides in a stable staggered stance",
+        "Lower with your front foot planted and control the bottom position",
+        "Push through the front foot and reset before changing sides"
+      ],
+      "mistakes": [
+        "Letting the dumbbells swing",
+        "Shortening depth when the load gets heavy"
+      ],
+      "regression": "Use a bodyweight split squat or one dumbbell with light hand support.",
+      "progression": "Add the smallest load increment after both sides meet the target.",
+      "alternatives": [
+        "leg-press",
+        "goblet",
+        "chair-squat",
+        "back-squat",
+        "split-squat",
+        "leg-extension"
+      ],
+      "unit": "reps",
+      "per_side": true,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "leg-extension",
+      "name": "Leg extension",
+      "group": "quads",
+      "pattern": "squat",
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [],
+      "gear": [
+        "leg-extension"
+      ],
+      "form": [
+        "Adjust the seat so knees align with the pivot",
+        "Straighten knees smoothly against the pad",
+        "Lower under control to a comfortable bend"
+      ],
+      "mistakes": [
+        "Kicking the load up",
+        "Slamming the stack on return"
+      ],
+      "regression": "Reduce load and work in comfortable range.",
+      "progression": "Progress reps first, then add a small stack increment.",
+      "alternatives": [
+        "leg-press",
+        "goblet",
+        "chair-squat",
+        "back-squat",
+        "split-squat",
+        "loaded-split-squat"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "hip-thrust",
+      "name": "Hip thrust",
+      "group": "glutes",
+      "pattern": "hip",
+      "primary_muscles": [
+        "glute-max"
+      ],
+      "secondary_muscles": [
+        "hamstrings"
+      ],
+      "gear": [
+        "bench",
+        "barbell"
+      ],
+      "form": [
+        "Secure the bench, pad the bar and set feet flat",
+        "Brace and drive hips upward",
+        "Stop when trunk and thighs align without arching your back"
+      ],
+      "mistakes": [
+        "Using an unstable bench",
+        "Flaring ribs to force extra height"
+      ],
+      "regression": "Use a floor glute bridge or an unloaded bench thrust.",
+      "progression": "Add a top pause or a small load increase.",
+      "alternatives": [
+        "loaded-bridge",
+        "bridge",
+        "single-bridge"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "loaded-bridge",
+      "name": "Dumbbell glute bridge",
+      "group": "glutes",
+      "pattern": "hip",
+      "primary_muscles": [
+        "glute-max"
+      ],
+      "secondary_muscles": [
+        "hamstrings"
+      ],
+      "gear": [
+        "dumbbells"
+      ],
+      "form": [
+        "Lie down with feet planted and secure the dumbbell across hips",
+        "Lift hips by driving through feet",
+        "Lower without letting knees fall inward"
+      ],
+      "mistakes": [
+        "Flaring ribs at lockout",
+        "Allowing the dumbbell to shift"
+      ],
+      "regression": "Remove the dumbbell and bridge with bodyweight.",
+      "progression": "Increase load only if you can keep the weight secure.",
+      "alternatives": [
+        "hip-thrust",
+        "bridge",
+        "single-bridge"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "bridge",
+      "name": "Glute bridge",
+      "group": "glutes",
+      "pattern": "hip",
+      "primary_muscles": [
+        "glute-max"
+      ],
+      "secondary_muscles": [
+        "hamstrings"
+      ],
+      "gear": [],
+      "form": [
+        "Lie on your back with feet flat",
+        "Brace gently and lift by squeezing glutes",
+        "Lower before the next rep without pushing through your neck"
+      ],
+      "mistakes": [
+        "Arching the back at the top",
+        "Pushing the head into the floor"
+      ],
+      "regression": "Start with a shorter lift and a brief pause.",
+      "progression": "Progress to a single-leg bridge or add a dumbbell.",
+      "alternatives": [
+        "hip-thrust",
+        "loaded-bridge",
+        "single-bridge"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 120,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "single-bridge",
+      "name": "Single-leg glute bridge",
+      "group": "glutes",
+      "pattern": "hip",
+      "primary_muscles": [
+        "glute-max"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "glute-med"
+      ],
+      "gear": [],
+      "form": [
+        "Plant one foot and lift the other without twisting",
+        "Drive through the planted foot and keep hips level",
+        "Lower slowly before switching sides"
+      ],
+      "mistakes": [
+        "Rolling pelvis toward the open side",
+        "Arching your back to lift higher"
+      ],
+      "regression": "Use a two-leg bridge or stagger the feet for assistance.",
+      "progression": "Lengthen the top pause without losing pelvic position.",
+      "alternatives": [
+        "hip-thrust",
+        "loaded-bridge",
+        "bridge"
+      ],
+      "unit": "reps",
+      "per_side": true,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 120,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "ham-curl",
+      "name": "Seated leg curl",
+      "group": "hamstrings",
+      "pattern": "hamstring",
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "gastrocnemius"
+      ],
+      "gear": [
+        "leg-curl"
+      ],
+      "form": [
+        "Align knees with the machine pivot and secure the thigh pad",
+        "Curl the pad under the seat smoothly",
+        "Control the return without a bounce"
+      ],
+      "mistakes": [
+        "Letting hips lift",
+        "Rebounding off the stack"
+      ],
+      "regression": "Reduce the load or use a shorter comfortable range.",
+      "progression": "Add a small load increment after clean full-range reps.",
+      "alternatives": [
+        "slider-curl",
+        "ham-walk"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "rdl",
+      "name": "Dumbbell Romanian deadlift",
+      "group": "hamstrings",
+      "pattern": "hamstring",
+      "primary_muscles": [
+        "hamstrings",
+        "glute-max"
+      ],
+      "secondary_muscles": [
+        "erectors"
+      ],
+      "gear": [
+        "dumbbells"
+      ],
+      "form": [
+        "Stand with soft knees and dumbbells close to thighs",
+        "Push hips back until you reach a controllable stretch",
+        "Drive hips forward without leaning back"
+      ],
+      "mistakes": [
+        "Reaching for the floor by rounding",
+        "Turning the hinge into a squat"
+      ],
+      "regression": "Rehearse a short unloaded hinge.",
+      "progression": "Add weight only while you can reproduce the same controlled range.",
+      "alternatives": [
+        "conventional-deadlift"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "ham-walk",
+      "name": "Bridge heel walkout",
+      "group": "hamstrings",
+      "pattern": "hamstring",
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "glute-max"
+      ],
+      "gear": [],
+      "form": [
+        "Start in a low bridge with heels planted",
+        "Walk heels out in a few short steps while holding hip position",
+        "Walk back in to complete one rep"
+      ],
+      "mistakes": [
+        "Taking steps so long that hips drop",
+        "Arching the lower back"
+      ],
+      "regression": "Take fewer or shorter steps.",
+      "progression": "Add a controlled step or use a sliding curl when gear permits.",
+      "alternatives": [
+        "ham-curl",
+        "slider-curl"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 2,
+          "low": 6,
+          "high": 15,
+          "rest_seconds": 75,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 75,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "slider-curl",
+      "name": "Sliding hamstring curl",
+      "group": "hamstrings",
+      "pattern": "hamstring",
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "glute-max"
+      ],
+      "gear": [
+        "sliders"
+      ],
+      "form": [
+        "Lie on your back with heels centered on sliders",
+        "Lift hips and slide heels away slowly",
+        "Pull heels back without jerking or arching"
+      ],
+      "mistakes": [
+        "Using a floor where sliders catch",
+        "Overextending the lower back"
+      ],
+      "regression": "Use a shorter movement or a bridge heel walkout.",
+      "progression": "Use a longer controlled reach or slower lowering before trying harder leverage.",
+      "alternatives": [
+        "ham-curl",
+        "ham-walk"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "conventional-deadlift",
+      "name": "Barbell deadlift",
+      "group": "glutes",
+      "pattern": "hip",
+      "primary_muscles": [
+        "glute-max"
+      ],
+      "secondary_muscles": [
+        "quadriceps",
+        "hamstrings",
+        "erectors",
+        "lats"
+      ],
+      "gear": [
+        "barbell"
+      ],
+      "form": [
+        "Start with the bar over midfoot at a suitable height and brace before each rep",
+        "Push the floor away while keeping the bar close",
+        "Stand tall and return the bar under control"
+      ],
+      "mistakes": [
+        "Jerking the bar from the floor",
+        "Leaning backward at the top"
+      ],
+      "regression": "Learn the hinge with a light dumbbell RDL or start the bar from stable blocks.",
+      "progression": "Add small load increments only when start position and bar path stay consistent.",
+      "alternatives": [
+        "rdl"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 3,
+          "low": 4,
+          "high": 8,
+          "rest_seconds": 180,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 150,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "calf-machine",
+      "name": "Standing machine calf raise",
+      "group": "calves",
+      "pattern": "calf",
+      "primary_muscles": [
+        "gastrocnemius",
+        "soleus"
+      ],
+      "secondary_muscles": [],
+      "gear": [
+        "calf-machine"
+      ],
+      "form": [
+        "Set the machine to a comfortable shoulder height",
+        "Rise evenly onto the balls of your feet",
+        "Pause then lower through comfortable range"
+      ],
+      "mistakes": [
+        "Bouncing out of the bottom",
+        "Rolling the ankles outward"
+      ],
+      "regression": "Reduce load or perform an unloaded raise on flat ground.",
+      "progression": "Add reps or a small load increase without shortening range.",
+      "alternatives": [
+        "calf-db",
+        "calf",
+        "single-calf",
+        "seated-db-calf"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "calf-db",
+      "name": "Dumbbell calf raise",
+      "group": "calves",
+      "pattern": "calf",
+      "primary_muscles": [
+        "gastrocnemius",
+        "soleus"
+      ],
+      "secondary_muscles": [],
+      "gear": [
+        "dumbbells",
+        "wall"
+      ],
+      "form": [
+        "Hold a dumbbell and use the wall for light balance",
+        "Rise by lifting your heels evenly",
+        "Pause and lower without rocking"
+      ],
+      "mistakes": [
+        "Driving with a knee bend",
+        "Leaning into the support for leverage"
+      ],
+      "regression": "Remove the weight and use two feet.",
+      "progression": "Progress to a supported single-leg raise as tolerated.",
+      "alternatives": [
+        "calf-machine",
+        "calf",
+        "single-calf",
+        "seated-db-calf"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "calf",
+      "name": "Standing calf raise",
+      "group": "calves",
+      "pattern": "calf",
+      "primary_muscles": [
+        "gastrocnemius",
+        "soleus"
+      ],
+      "secondary_muscles": [],
+      "gear": [
+        "wall"
+      ],
+      "form": [
+        "Stand tall with fingertips on a wall",
+        "Rise onto the balls of both feet",
+        "Pause and lower to the floor slowly"
+      ],
+      "mistakes": [
+        "Turning ankles outward",
+        "Dropping quickly through the bottom"
+      ],
+      "regression": "Use a smaller range with both feet.",
+      "progression": "Shift more weight to one side or try a single-leg raise.",
+      "alternatives": [
+        "calf-machine",
+        "calf-db",
+        "single-calf",
+        "seated-db-calf"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "single-calf",
+      "name": "Single-leg calf raise",
+      "group": "calves",
+      "pattern": "calf",
+      "primary_muscles": [
+        "gastrocnemius",
+        "soleus"
+      ],
+      "secondary_muscles": [],
+      "gear": [
+        "wall"
+      ],
+      "form": [
+        "Use a wall for balance and lift one foot",
+        "Rise smoothly over the working forefoot",
+        "Lower without tipping the ankle before switching sides"
+      ],
+      "mistakes": [
+        "Bouncing to gain height",
+        "Leaning bodyweight into the wall"
+      ],
+      "regression": "Use the other foot to assist or perform bilateral raises.",
+      "progression": "Add a small dumbbell while keeping light hand support.",
+      "alternatives": [
+        "calf-machine",
+        "calf-db",
+        "calf",
+        "seated-db-calf"
+      ],
+      "unit": "reps",
+      "per_side": true,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "seated-db-calf",
+      "name": "Seated dumbbell calf raise",
+      "group": "calves",
+      "pattern": "calf",
+      "primary_muscles": [
+        "soleus"
+      ],
+      "secondary_muscles": [
+        "gastrocnemius"
+      ],
+      "gear": [
+        "dumbbells",
+        "chair"
+      ],
+      "form": [
+        "Sit on a stable chair and secure dumbbells on thighs above the knees",
+        "Keep forefeet planted and lift your heels",
+        "Pause and lower without moving the weights"
+      ],
+      "mistakes": [
+        "Placing the load directly on the kneecaps",
+        "Rocking your torso to lift"
+      ],
+      "regression": "Use one lighter dumbbell across the thighs.",
+      "progression": "Increase load gradually with the same knee bend and range.",
+      "alternatives": [
+        "calf-machine",
+        "calf-db",
+        "calf",
+        "single-calf"
+      ],
+      "unit": "reps",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 3,
+          "low": 10,
+          "high": 18,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 8,
+          "high": 15,
+          "rest_seconds": 90,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 10,
+          "high": 16,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "deadbug",
+      "name": "Dead bug",
+      "group": "core",
+      "pattern": "core",
+      "primary_muscles": [
+        "abs",
+        "deep-core"
+      ],
+      "secondary_muscles": [
+        "obliques"
+      ],
+      "gear": [],
+      "form": [
+        "Lie on your back with hips and knees bent",
+        "Exhale and reach opposite arm and leg only while your trunk stays steady",
+        "Return and repeat on the other side"
+      ],
+      "mistakes": [
+        "Letting the lower back lift",
+        "Holding your breath to force the reach"
+      ],
+      "regression": "Move only one heel toward the floor at a time.",
+      "progression": "Extend the leg farther or add a pause while breathing.",
+      "alternatives": [
+        "plank",
+        "side-plank",
+        "pallof-press"
+      ],
+      "unit": "reps",
+      "per_side": true,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 2,
+          "low": 6,
+          "high": 15,
+          "rest_seconds": 75,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 75,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "plank",
+      "name": "Forearm plank",
+      "group": "core",
+      "pattern": "core",
+      "primary_muscles": [
+        "abs",
+        "deep-core"
+      ],
+      "secondary_muscles": [
+        "obliques",
+        "glute-max"
+      ],
+      "gear": [],
+      "form": [
+        "Stack elbows below shoulders",
+        "Lift into a straight line and brace gently",
+        "Breathe steadily and stop while hips are still level"
+      ],
+      "mistakes": [
+        "Holding your breath",
+        "Letting hips sag or pike"
+      ],
+      "regression": "Keep knees on the floor or use an elevated stable support.",
+      "progression": "Add a short hold interval or slightly lengthen the lever, not both at once.",
+      "alternatives": [
+        "deadbug",
+        "side-plank",
+        "pallof-press"
+      ],
+      "unit": "seconds",
+      "per_side": false,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 2,
+          "low": 15,
+          "high": 35,
+          "rest_seconds": 75,
+          "reserve": null,
+          "tempo": null
+        },
+        "strength": {
+          "sets": 2,
+          "low": 15,
+          "high": 30,
+          "rest_seconds": 90,
+          "reserve": null,
+          "tempo": null
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 15,
+          "high": 30,
+          "rest_seconds": 75,
+          "reserve": null,
+          "tempo": null
+        }
+      }
+    },
+    {
+      "id": "side-plank",
+      "name": "Side plank",
+      "group": "core",
+      "pattern": "core",
+      "primary_muscles": [
+        "obliques",
+        "deep-core"
+      ],
+      "secondary_muscles": [
+        "glute-med"
+      ],
+      "gear": [],
+      "form": [
+        "Set your elbow below the shoulder and stack your hips",
+        "Lift your hips into a straight line",
+        "Breathe steadily and lower before your torso rotates"
+      ],
+      "mistakes": [
+        "Rolling the chest toward the floor",
+        "Shrugging into the support shoulder"
+      ],
+      "regression": "Bend both knees and keep the lower knee down.",
+      "progression": "Use straight legs before extending hold duration.",
+      "alternatives": [
+        "deadbug",
+        "plank",
+        "pallof-press"
+      ],
+      "unit": "seconds",
+      "per_side": true,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 2,
+          "low": 15,
+          "high": 35,
+          "rest_seconds": 75,
+          "reserve": null,
+          "tempo": null
+        },
+        "strength": {
+          "sets": 2,
+          "low": 15,
+          "high": 30,
+          "rest_seconds": 90,
+          "reserve": null,
+          "tempo": null
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 15,
+          "high": 30,
+          "rest_seconds": 75,
+          "reserve": null,
+          "tempo": null
+        }
+      }
+    },
+    {
+      "id": "pallof-press",
+      "name": "Pallof press",
+      "group": "core",
+      "pattern": "core",
+      "primary_muscles": [
+        "obliques",
+        "deep-core"
+      ],
+      "secondary_muscles": [
+        "abs"
+      ],
+      "gear": [
+        "cable"
+      ],
+      "form": [
+        "Stand side-on to a chest-height cable with a stable stance",
+        "Press the handle straight ahead without turning",
+        "Return slowly before switching sides"
+      ],
+      "mistakes": [
+        "Rotating toward the pulley",
+        "Using a load that pulls you off balance"
+      ],
+      "regression": "Use less load or bring your hands closer to your chest.",
+      "progression": "Pause with arms extended before increasing load.",
+      "alternatives": [
+        "deadbug",
+        "plank",
+        "side-plank"
+      ],
+      "unit": "reps",
+      "per_side": true,
+      "prescriptions": {
+        "hypertrophy": {
+          "sets": 2,
+          "low": 6,
+          "high": 15,
+          "rest_seconds": 75,
+          "reserve": 2,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "strength": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 90,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "fat-loss": {
+          "sets": 2,
+          "low": 6,
+          "high": 12,
+          "rest_seconds": 75,
+          "reserve": 3,
+          "tempo": [
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "rankings": [
+    {
+      "group": "chest",
+      "criteria": "Easy to load progressively; include a free-weight press and a scalable no-weight press.",
+      "exercise_ids": [
+        "bench",
+        "barbell-bench",
+        "incline-db-press",
+        "floor-press",
+        "pushup"
+      ]
+    },
+    {
+      "group": "back",
+      "criteria": "Include both vertical and horizontal loaded pulling; Prone W is a limited fallback, not equivalent.",
+      "exercise_ids": [
+        "pulldown",
+        "chest-supported-row",
+        "row",
+        "pullup",
+        "prone-w"
+      ]
+    },
+    {
+      "group": "shoulders",
+      "criteria": "Choose lateral or rear-delt isolation or a press based on which head needs more work.",
+      "exercise_ids": [
+        "cable-raise",
+        "lateral-raise",
+        "reverse-fly",
+        "db-overhead",
+        "pike"
+      ]
+    },
+    {
+      "group": "arms",
+      "criteria": "Pair a curl for elbow flexors with a pressdown or extension for triceps.",
+      "exercise_ids": [
+        "curl",
+        "cable-extension",
+        "overhead-triceps",
+        "hammer-curl",
+        "close-pushup"
+      ]
+    },
+    {
+      "group": "quads",
+      "criteria": "Favor a stable, repeatable knee-dominant exercise; use extensions for optional isolation.",
+      "exercise_ids": [
+        "leg-press",
+        "back-squat",
+        "loaded-split-squat",
+        "goblet",
+        "leg-extension",
+        "split-squat",
+        "chair-squat"
+      ]
+    },
+    {
+      "group": "hamstrings",
+      "criteria": "Pair a controllably loaded hinge with a knee curl where gear allows.",
+      "exercise_ids": [
+        "rdl",
+        "ham-curl",
+        "slider-curl",
+        "ham-walk"
+      ]
+    },
+    {
+      "group": "glutes",
+      "criteria": "Mix a hip hinge or deep squat pattern with a stable hip extension.",
+      "exercise_ids": [
+        "hip-thrust",
+        "loaded-split-squat",
+        "loaded-bridge",
+        "conventional-deadlift",
+        "single-bridge",
+        "bridge"
+      ]
+    },
+    {
+      "group": "calves",
+      "criteria": "Use controlled straight-knee work and optionally a bent-knee raise to emphasize soleus.",
+      "exercise_ids": [
+        "calf-machine",
+        "calf-db",
+        "seated-db-calf",
+        "single-calf",
+        "calf"
+      ]
+    },
+    {
+      "group": "core",
+      "criteria": "Select based on the task: resisting extension, rotation, or side bending.",
+      "exercise_ids": [
+        "deadbug",
+        "side-plank",
+        "pallof-press",
+        "plank"
+      ]
+    }
+  ]
+}

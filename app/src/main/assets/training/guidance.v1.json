@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "audience": {
+    "intended": "General education for generally healthy adults; not a diagnostic tool or a substitute for individualized care.",
+    "boundaries": [
+      "Do not apply calorie targets automatically to minors, pregnancy or breastfeeding, users with an eating disorder history, or users requiring a clinician-directed diet.",
+      "Use comfortable movement ranges and stable equipment. Stop an exercise if discomfort is sharp or worsening.",
+      "Published sources support broad principles; exercise rankings, example plans, activity multipliers, and deload thresholds are practical starting points."
+    ]
+  },
+  "references": [
+    {
+      "id": "acsm-progression",
+      "title": "ACSM position stand: Progression models in resistance training for healthy adults",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19204579/"
+    },
+    {
+      "id": "training-network",
+      "title": "Resistance training prescription for muscle strength and hypertrophy in healthy adults: systematic review and Bayesian network meta-analysis",
+      "url": "https://bjsm.bmj.com/content/57/18/1211"
+    },
+    {
+      "id": "mifflin",
+      "title": "Mifflin et al.: A new predictive equation for resting energy expenditure in healthy individuals",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2305711/"
+    },
+    {
+      "id": "protein-meta",
+      "title": "Morton et al.: Protein supplementation and resistance training adaptations, systematic review and meta-analysis",
+      "url": "https://bjsm.bmj.com/content/52/6/376"
+    },
+    {
+      "id": "protein-timing",
+      "title": "ISSN position stand: Protein and exercise",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/"
+    },
+    {
+      "id": "energy-planner",
+      "title": "NIDDK Body Weight Planner: adult energy planning and weight change",
+      "url": "https://www.niddk.nih.gov/bwp"
+    },
+    {
+      "id": "who-activity",
+      "title": "WHO guidelines on physical activity and sedentary behaviour",
+      "url": "https://www.who.int/publications/i/item/9789240015128"
+    },
+    {
+      "id": "sleep",
+      "title": "CDC: About sleep",
+      "url": "https://www.cdc.gov/sleep/about/index.html"
+    },
+    {
+      "id": "hydration",
+      "title": "National Athletic Trainers' Association position statement: Fluid replacement for the physically active",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/"
+    },
+    {
+      "id": "dietary-reference",
+      "title": "National Academies: Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids",
+      "url": "https://doi.org/10.17226/10490"
+    }
+  ],
+  "nutrition": {
+    "energy": {
+      "equation": "Mifflin-St Jeor resting energy estimate",
+      "resting_kcal_per_day": "10 * weight_kg + 6.25 * height_cm - 5 * age_years + offset",
+      "offsets": {
+        "original_male_equation": 5,
+        "original_female_equation": -161
+      },
+      "maintenance_kcal_per_day": "resting_kcal_per_day * activity_factor",
+      "activity_factors": [
+        {
+          "label": "Mostly seated with little planned activity",
+          "factor": 1.2
+        },
+        {
+          "label": "Light activity or a few weekly training sessions",
+          "factor": 1.4
+        },
+        {
+          "label": "Regular training plus frequent daily movement",
+          "factor": 1.6
+        },
+        {
+          "label": "Physically active work or high training volume",
+          "factor": 1.75
+        }
+      ],
+      "instructions": [
+        "The two original equation offsets are population estimates, not gender identity or precise individual measurements. If neither is a useful starting point, skip the equation or use an observed intake at stable weight instead.",
+        "The activity factors are rough app defaults. Use one factor covering all usual movement; do not add exercise calories on top. Apply the selected goal adjustment to estimate daily intake.",
+        "If tracking is useful for you, compare weekly average weight, training performance, and how you feel over two to four weeks. Day-to-day scale changes alone are not a reason to adjust.",
+        "If the trend does not match your goal and intake has been consistent, change by about 100 to 150 kcal/day, then reassess. Avoid steep cuts and do not compensate for a missed target by extreme restriction. App estimates are optional, not minimums or personalized prescriptions."
+      ],
+      "worked_example": {
+        "weight_kg": 75,
+        "height_cm": 175,
+        "age_years": 30,
+        "offset": "original_male_equation",
+        "activity_factor": 1.4,
+        "resting_kcal_per_day": 1698.75,
+        "estimated_maintenance_kcal_per_day": 2378.25,
+        "rounded_maintenance_kcal_per_day": 2380,
+        "targets": [
+          {
+            "goal": "hypertrophy",
+            "kcal_per_day": 2530,
+            "protein_g": 135,
+            "fat_g": 72,
+            "carb_g": 335.5
+          },
+          {
+            "goal": "strength",
+            "kcal_per_day": 2380,
+            "protein_g": 135,
+            "fat_g": 70,
+            "carb_g": 302.5
+          },
+          {
+            "goal": "fat-loss",
+            "kcal_per_day": 2080,
+            "protein_g": 150,
+            "fat_g": 60,
+            "carb_g": 235
+          }
+        ]
+      }
+    },
+    "goals": [
+      {
+        "id": "hypertrophy",
+        "kcal_adjustment": [
+          100,
+          250
+        ],
+        "protein_g_per_kg": [
+          1.6,
+          2.0
+        ],
+        "fat_energy_fraction": [
+          0.25,
+          0.35
+        ],
+        "note": "A small surplus is optional; it is a starting point if gaining muscle and body weight is desired. Follow strength and body-weight trends rather than pursuing rapid gain."
+      },
+      {
+        "id": "strength",
+        "kcal_adjustment": [
+          0,
+          150
+        ],
+        "protein_g_per_kg": [
+          1.6,
+          2.0
+        ],
+        "fat_energy_fraction": [
+          0.25,
+          0.35
+        ],
+        "note": "Start near maintenance. Use a small surplus only if gaining weight fits your goal; strength can improve without a surplus."
+      },
+      {
+        "id": "fat-loss",
+        "kcal_adjustment": [
+          -400,
+          -200
+        ],
+        "protein_g_per_kg": [
+          1.6,
+          2.2
+        ],
+        "fat_energy_fraction": [
+          0.25,
+          0.35
+        ],
+        "note": "Start with the smaller deficit, or skip calorie tracking and focus on repeatable habits. A deficit is not appropriate for every user; skip it if the estimate crowds out adequate meals or is not sustainable."
+      }
+    ],
+    "macros": {
+      "kcal_per_gram": {
+        "protein": 4,
+        "carb": 4,
+        "fat": 9
+      },
+      "calculation_order": [
+        "target_kcal = estimated_maintenance_kcal_per_day + selected_goal_kcal_adjustment",
+        "protein_g = weight_kg * selected_goal_protein_g_per_kg",
+        "fat_g = target_kcal * selected_goal_fat_energy_fraction / 9",
+        "carb_g = (target_kcal - 4 * protein_g - 9 * fat_g) / 4"
+      ],
+      "instructions": [
+        "Use the ranges as flexible targets. Carbohydrate is the remaining energy and can help fuel training.",
+        "If the inputs leave insufficient room for a varied, adequate diet, do not clamp carbs to zero. Skip the calculation or revisit the calorie and protein inputs.",
+        "Adjust portions, not the example meal names, to suit appetite, preference, and the goal. Include vegetables, fruit, pulses or whole grains across the day."
+      ]
+    },
+    "protein_timing": [
+      "Prioritize total daily protein. If it suits your schedule, distribute it across three or four meals, roughly 20 to 40 g per meal for many adults; portions vary with daily needs.",
+      "A normal meal containing protein a few hours before or after lifting is practical. There is no need to rush a shake immediately after training.",
+      "Vegetarian patterns can use pulses, soy foods, and optional dairy. Include a meaningful protein source at each main meal."
+    ],
+    "meal_patterns": [
+      {
+        "id": "indian-vegetarian",
+        "title": "Indian vegetarian (includes dairy; soy swaps available)",
+        "meals": [
+          {
+            "name": "Breakfast",
+            "foods": "Moong dal chilla with plain curd and fruit, or fortified unsweetened soy yogurt"
+          },
+          {
+            "name": "Lunch",
+            "foods": "Chana or rajma with rice or roti, kachumber, and mixed sabzi"
+          },
+          {
+            "name": "Snack",
+            "foods": "Plain curd or soy yogurt with roasted chana"
+          },
+          {
+            "name": "Dinner",
+            "foods": "Tofu or paneer bhurji, dal, roti, and vegetables"
+          }
+        ]
+      },
+      {
+        "id": "indian-nonvegetarian",
+        "title": "Indian non-vegetarian",
+        "meals": [
+          {
+            "name": "Breakfast",
+            "foods": "Egg bhurji with roti, fruit, and plain curd if desired"
+          },
+          {
+            "name": "Lunch",
+            "foods": "Chicken curry or grilled chicken, rice, dal, and a vegetable side"
+          },
+          {
+            "name": "Snack",
+            "foods": "Plain curd with fruit, or roasted chana"
+          },
+          {
+            "name": "Dinner",
+            "foods": "Fish curry, roti or rice, and mixed vegetables; substitute chicken or tofu if preferred"
+          }
+        ]
+      }
+    ],
+    "references": [
+      "mifflin",
+      "energy-planner",
+      "protein-meta",
+      "protein-timing",
+      "dietary-reference"
+    ]
+  },
+  "recovery": [
+    {
+      "id": "sleep",
+      "title": "Prioritize sleep",
+      "steps": [
+        "Adults aged 18 to 60 generally need at least 7 hours of sleep per night; needs vary with age and the individual.",
+        "Keep a repeatable wake time where practical. If late caffeine makes sleep difficult, move it earlier.",
+        "After several poor nights, favor a shorter or easier session over forcing extra sets."
+      ],
+      "references": [
+        "sleep"
+      ]
+    },
+    {
+      "id": "hydration",
+      "title": "Drink according to conditions",
+      "steps": [
+        "Start sessions normally hydrated and keep water available. Drink to thirst for typical short gym sessions.",
+        "Allow additional opportunities to drink during longer or hotter sessions. With prolonged heavy sweating, food or a drink containing electrolytes may be useful.",
+        "Do not force fluids to hit an arbitrary daily number; avoid drinking more than you lose during exercise."
+      ],
+      "references": [
+        "hydration"
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "Build daily movement from your baseline",
+      "steps": [
+        "Use your own usual step count as the starting point rather than treating 10,000 as a requirement.",
+        "If walking is accessible, try one extra short walk on most days and build gradually if it fits your schedule and recovery. Minutes moved can substitute for steps."
+      ],
+      "references": [
+        "who-activity"
+      ]
+    },
+    {
+      "id": "cardio",
+      "title": "Add aerobic work alongside lifting",
+      "steps": [
+        "Build toward 150 to 300 minutes of moderate aerobic activity per week, or 75 to 150 minutes vigorous, or an equivalent mix. Start with manageable bouts if below that range.",
+        "At moderate intensity you can generally talk but not sing. Brisk walking or cycling are practical starting options.",
+        "If lifting performance matters, do hard cardio away from demanding lower-body sessions when feasible. Comfortable cardio can follow lifting or go on another day."
+      ],
+      "references": [
+        "who-activity"
+      ]
+    },
+    {
+      "id": "deload",
+      "title": "Reduce workload when fatigue accumulates",
+      "steps": [
+        "If several main lifts underperform over two exposures and you notice persistent fatigue or soreness, first check recent sleep, food, stress, and any recent volume increases.",
+        "Try a lighter week: remove roughly one third to one half of working sets, avoid hard efforts, and keep practice reps clean. This is a conservative coaching default, not a mandatory schedule.",
+        "Resume below recent volume if you feel ready, then rebuild gradually. Stop an exercise that produces sharp or worsening discomfort instead of treating it as normal fatigue."
+      ],
+      "references": [
+        "acsm-progression"
+      ]
+    }
+  ],
+  "physique": [
+    {
+      "id": "v-taper",
+      "title": "V-taper emphasis",
+      "steps": [
+        "Place one lat-focused pull and one lateral-delt move early in the week. At a gym, try lat pulldowns and cable lateral raises; at home with dumbbells, use rows and lateral raises.",
+        "Keep regular leg and pressing work. Without suitable equipment, progress available pulling and shoulder options without expecting light prone work to match loaded pulling.",
+        "Body structure influences proportions. Abdominal exercises strengthen the trunk but should not be sold as a way to remove fat from one area."
+      ],
+      "references": [
+        "training-network"
+      ]
+    },
+    {
+      "id": "lagging-muscle",
+      "title": "Lagging body part",
+      "steps": [
+        "Pick one priority from the rankings and prefer a movement you can repeat with stable technique and available gear.",
+        "Start by moving the exercise earlier in a session, or reallocating one or two working sets per week from a lower-priority slot rather than adding volume everywhere.",
+        "Track clean reps and load across several weeks; if recovery deteriorates, reverse the change. Do not neglect other major muscle groups."
+      ],
+      "references": [
+        "training-network",
+        "acsm-progression"
+      ]
+    },
+    {
+      "id": "balanced",
+      "title": "Balanced physique",
+      "steps": [
+        "Keep a mix of knee-dominant leg work, hip work, pressing, pulling, and trunk work across the week.",
+        "Choose repeatable loads and rep targets before changing exercises. Use performance and comfort as useful signals alongside optional physique tracking."
+      ],
+      "references": [
+        "training-network",
+        "acsm-progression"
+      ]
+    }
+  ]
+}

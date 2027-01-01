@@ -1,0 +1,1408 @@
+{
+  "schema_version": 1,
+  "equipment_tiers": [
+    {
+      "id": "gym",
+      "gear": [
+        "dumbbells",
+        "bench",
+        "barbell",
+        "rack-safeties",
+        "cable",
+        "lat-machine",
+        "leg-press",
+        "leg-curl",
+        "leg-extension",
+        "calf-machine",
+        "pullup-bar",
+        "chair",
+        "counter",
+        "wall",
+        "sliders"
+      ],
+      "limitations": "Check which stations are actually available; choose a gear-compatible alternative when necessary."
+    },
+    {
+      "id": "dumbbells",
+      "gear": [
+        "dumbbells",
+        "chair",
+        "counter",
+        "wall"
+      ],
+      "limitations": "Rows cover horizontal pulling but do not replace vertical pulling for lift-specific practice. Available dumbbell load may limit strength progression."
+    },
+    {
+      "id": "bodyweight",
+      "gear": [
+        "chair",
+        "counter",
+        "wall"
+      ],
+      "limitations": "Prone W trains light upper-back control, not heavy pulling; the biceps slot is omitted. Heel walkouts work knee flexion and do not replace deadlift practice; avoid repeating them in the same session. Pike push-ups emphasize front delts, not lateral delts. For stronger pulling or maximal strength, use appropriate external resistance and equipment."
+    }
+  ],
+  "progressions": [
+    {
+      "id": "learn-reps",
+      "start": "Start at the lower rep target with at least three clean reps in reserve, or stop holds well before shaking affects position.",
+      "rule": "Add one clean rep per set when possible. When all sets reach the top for two exposures, add the smallest load increment or try harder leverage and reset near the low end. For holds, add five seconds within the range before changing leverage.",
+      "stall": "Repeat the same prescription if a target is missed once. If misses repeat, reduce a load increment or use the easier variation and rebuild."
+    },
+    {
+      "id": "double-progression",
+      "start": "Use the prescribed rep and reserve range. Add sets only if progress has stalled and recovery is consistently good.",
+      "rule": "Add reps before load; when every working set reaches the upper target with the required reserve and consistent form, add the smallest increment or harder leverage and restart near the low end.",
+      "stall": "At repeated misses, use a smaller increment or temporarily remove one working set. Use easier leverage or shorter holds if form fails."
+    },
+    {
+      "id": "strength-top-range",
+      "start": "Practice the selected lift and warm up with gradually heavier sets before work sets. In advanced Upper volume, use the lower load needed to stay near the upper end with at least three reps in reserve.",
+      "rule": "Increase load only after every set hits the upper limit with clean reps and at least the prescribed reserve. Use the smallest increment and reset toward the low end. On timed holds progress duration first, then leverage.",
+      "stall": "After two missed exposures, lower the working load by a small step and rebuild; if fatigue is widespread, reduce sets for a week. Do not make up missed reps with maximal attempts."
+    },
+    {
+      "id": "maintain-in-deficit",
+      "start": "Start with the lower number of weekly training days you can recover from; the program supports retaining strength, not burning more calories per set.",
+      "rule": "Try to maintain loads, reps and clean range. If all sets reach the top with the desired reserve and recovery is good, add a small load increment; do not force increases.",
+      "stall": "If several lifts regress or soreness persists, remove accessory sets before chasing more cardio or a larger deficit. Use the shorter plan if needed."
+    }
+  ],
+  "splits": [
+    {
+      "id": "hypertrophy-beginner",
+      "goal": "hypertrophy",
+      "level": "beginner",
+      "name": "Full body, two days",
+      "progression_id": "learn-reps",
+      "days": [
+        {
+          "day": 0,
+          "name": "Full body A",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "leg-press",
+                "dumbbells": "goblet",
+                "bodyweight": "chair-squat"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "bench",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "chest-supported-row",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "calf-machine",
+                "dumbbells": "calf-db",
+                "bodyweight": "calf"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "pallof-press",
+                "dumbbells": "deadbug",
+                "bodyweight": "deadbug"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "name": "Full body B",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "hip-thrust",
+                "dumbbells": "loaded-bridge",
+                "bodyweight": "bridge"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "pulldown",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "db-overhead",
+                "dumbbells": "db-overhead",
+                "bodyweight": "pike"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "ham-curl",
+                "dumbbells": "ham-walk",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "cable-extension",
+                "dumbbells": "overhead-triceps",
+                "bodyweight": "close-pushup"
+              },
+              "sets": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hypertrophy-intermediate",
+      "goal": "hypertrophy",
+      "level": "intermediate",
+      "name": "Upper / lower, four days",
+      "progression_id": "double-progression",
+      "days": [
+        {
+          "day": 0,
+          "name": "Upper A",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "bench",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "chest-supported-row",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 3
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "cable-raise",
+                "dumbbells": "lateral-raise",
+                "bodyweight": "pike"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "cable-extension",
+                "dumbbells": "overhead-triceps",
+                "bodyweight": "close-pushup"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "name": "Lower A",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "leg-press",
+                "dumbbells": "goblet",
+                "bodyweight": "chair-squat"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "rdl",
+                "dumbbells": "rdl",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 3
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "calf-machine",
+                "dumbbells": "calf-db",
+                "bodyweight": "calf"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "pallof-press",
+                "dumbbells": "deadbug",
+                "bodyweight": "deadbug"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "name": "Upper B",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "incline-db-press",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "pulldown",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "db-overhead",
+                "dumbbells": "db-overhead",
+                "bodyweight": "pike"
+              },
+              "sets": 3
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "curl",
+                "dumbbells": "hammer-curl",
+                "bodyweight": null
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "name": "Lower B",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "loaded-split-squat",
+                "dumbbells": "loaded-split-squat",
+                "bodyweight": "split-squat"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "hip-thrust",
+                "dumbbells": "loaded-bridge",
+                "bodyweight": "bridge"
+              },
+              "sets": 3
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "ham-curl",
+                "dumbbells": "ham-walk",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "calf-machine",
+                "dumbbells": "calf-db",
+                "bodyweight": "calf"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "side-plank",
+                "dumbbells": "side-plank",
+                "bodyweight": "side-plank"
+              },
+              "sets": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hypertrophy-advanced",
+      "goal": "hypertrophy",
+      "level": "advanced",
+      "name": "Upper / lower + detail, five days",
+      "progression_id": "double-progression",
+      "days": [
+        {
+          "day": 0,
+          "name": "Upper A",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "bench",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "chest-supported-row",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 3
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "cable-raise",
+                "dumbbells": "lateral-raise",
+                "bodyweight": "pike"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "cable-extension",
+                "dumbbells": "overhead-triceps",
+                "bodyweight": "close-pushup"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "name": "Lower A",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "leg-press",
+                "dumbbells": "goblet",
+                "bodyweight": "chair-squat"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "rdl",
+                "dumbbells": "rdl",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 3
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "calf-machine",
+                "dumbbells": "calf-db",
+                "bodyweight": "calf"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "pallof-press",
+                "dumbbells": "deadbug",
+                "bodyweight": "deadbug"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "name": "Upper B",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "incline-db-press",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "pulldown",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "db-overhead",
+                "dumbbells": "db-overhead",
+                "bodyweight": "pike"
+              },
+              "sets": 3
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "name": "Lower B",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "loaded-split-squat",
+                "dumbbells": "loaded-split-squat",
+                "bodyweight": "split-squat"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "hip-thrust",
+                "dumbbells": "loaded-bridge",
+                "bodyweight": "bridge"
+              },
+              "sets": 3
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "ham-curl",
+                "dumbbells": "ham-walk",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "calf-machine",
+                "dumbbells": "calf-db",
+                "bodyweight": "calf"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "name": "Detail",
+          "slots": [
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "cable-raise",
+                "dumbbells": "lateral-raise",
+                "bodyweight": "pike"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "curl",
+                "dumbbells": "hammer-curl",
+                "bodyweight": null
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "side-plank",
+                "dumbbells": "side-plank",
+                "bodyweight": "side-plank"
+              },
+              "sets": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strength-beginner",
+      "goal": "strength",
+      "level": "beginner",
+      "name": "Full body strength, two days",
+      "progression_id": "learn-reps",
+      "days": [
+        {
+          "day": 0,
+          "name": "Full body A",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "leg-press",
+                "dumbbells": "goblet",
+                "bodyweight": "chair-squat"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "bench",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "chest-supported-row",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "pallof-press",
+                "dumbbells": "deadbug",
+                "bodyweight": "deadbug"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "name": "Full body B",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "rdl",
+                "dumbbells": "rdl",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "db-overhead",
+                "dumbbells": "db-overhead",
+                "bodyweight": "pike"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "pulldown",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "calf-machine",
+                "dumbbells": "calf-db",
+                "bodyweight": "calf"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "side-plank",
+                "dumbbells": "side-plank",
+                "bodyweight": "side-plank"
+              },
+              "sets": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strength-intermediate",
+      "goal": "strength",
+      "level": "intermediate",
+      "name": "Full body strength, three days",
+      "progression_id": "strength-top-range",
+      "days": [
+        {
+          "day": 0,
+          "name": "Squat and press",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "back-squat",
+                "dumbbells": "goblet",
+                "bodyweight": "split-squat"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "barbell-bench",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "chest-supported-row",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 3
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "pallof-press",
+                "dumbbells": "deadbug",
+                "bodyweight": "deadbug"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "name": "Hinge and overhead press",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "conventional-deadlift",
+                "dumbbells": "rdl",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "db-overhead",
+                "dumbbells": "db-overhead",
+                "bodyweight": "pike"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "pulldown",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 3
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "side-plank",
+                "dumbbells": "side-plank",
+                "bodyweight": "side-plank"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "name": "Controlled volume",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "loaded-split-squat",
+                "dumbbells": "loaded-split-squat",
+                "bodyweight": "split-squat"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "bench",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "chest-supported-row",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 3
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "ham-curl",
+                "dumbbells": "ham-walk",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "calf-machine",
+                "dumbbells": "calf-db",
+                "bodyweight": "calf"
+              },
+              "sets": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strength-advanced",
+      "goal": "strength",
+      "level": "advanced",
+      "name": "Specificity and volume, four days",
+      "progression_id": "strength-top-range",
+      "days": [
+        {
+          "day": 0,
+          "name": "Heavy upper",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "barbell-bench",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 4
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "chest-supported-row",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 3
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "cable-extension",
+                "dumbbells": "overhead-triceps",
+                "bodyweight": "close-pushup"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "name": "Squat emphasis",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "back-squat",
+                "dumbbells": "goblet",
+                "bodyweight": "split-squat"
+              },
+              "sets": 4
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "rdl",
+                "dumbbells": "rdl",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 3
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "calf-machine",
+                "dumbbells": "calf-db",
+                "bodyweight": "calf"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "pallof-press",
+                "dumbbells": "deadbug",
+                "bodyweight": "deadbug"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "name": "Upper volume",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "barbell-bench",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "db-overhead",
+                "dumbbells": "db-overhead",
+                "bodyweight": "pike"
+              },
+              "sets": 3
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "pulldown",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 3
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "name": "Deadlift emphasis",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "conventional-deadlift",
+                "dumbbells": "rdl",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 4
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "leg-press",
+                "dumbbells": "goblet",
+                "bodyweight": "chair-squat"
+              },
+              "sets": 3
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "ham-curl",
+                "dumbbells": "ham-walk",
+                "bodyweight": null
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "side-plank",
+                "dumbbells": "side-plank",
+                "bodyweight": "side-plank"
+              },
+              "sets": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fat-loss-beginner",
+      "goal": "fat-loss",
+      "level": "beginner",
+      "name": "Full body, two days",
+      "progression_id": "maintain-in-deficit",
+      "days": [
+        {
+          "day": 0,
+          "name": "Full body A",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "leg-press",
+                "dumbbells": "goblet",
+                "bodyweight": "chair-squat"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "bench",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "chest-supported-row",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "calf-machine",
+                "dumbbells": "calf-db",
+                "bodyweight": "calf"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "pallof-press",
+                "dumbbells": "deadbug",
+                "bodyweight": "deadbug"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "name": "Full body B",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "rdl",
+                "dumbbells": "rdl",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "db-overhead",
+                "dumbbells": "db-overhead",
+                "bodyweight": "pike"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "pulldown",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "hip-thrust",
+                "dumbbells": "loaded-bridge",
+                "bodyweight": "bridge"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "side-plank",
+                "dumbbells": "side-plank",
+                "bodyweight": "side-plank"
+              },
+              "sets": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fat-loss-intermediate",
+      "goal": "fat-loss",
+      "level": "intermediate",
+      "name": "Full body, three days",
+      "progression_id": "maintain-in-deficit",
+      "days": [
+        {
+          "day": 0,
+          "name": "Full body A",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "leg-press",
+                "dumbbells": "goblet",
+                "bodyweight": "chair-squat"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "bench",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "chest-supported-row",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "calf-machine",
+                "dumbbells": "calf-db",
+                "bodyweight": "calf"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "name": "Full body B",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "rdl",
+                "dumbbells": "rdl",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "db-overhead",
+                "dumbbells": "db-overhead",
+                "bodyweight": "pike"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "pulldown",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "pallof-press",
+                "dumbbells": "deadbug",
+                "bodyweight": "deadbug"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "name": "Full body C",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "loaded-split-squat",
+                "dumbbells": "loaded-split-squat",
+                "bodyweight": "split-squat"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "incline-db-press",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "chest-supported-row",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "ham-curl",
+                "dumbbells": "ham-walk",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "side-plank",
+                "dumbbells": "side-plank",
+                "bodyweight": "side-plank"
+              },
+              "sets": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fat-loss-advanced",
+      "goal": "fat-loss",
+      "level": "advanced",
+      "name": "Upper / lower, four days",
+      "progression_id": "maintain-in-deficit",
+      "days": [
+        {
+          "day": 0,
+          "name": "Upper A",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "bench",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "chest-supported-row",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "cable-raise",
+                "dumbbells": "lateral-raise",
+                "bodyweight": "pike"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "cable-extension",
+                "dumbbells": "overhead-triceps",
+                "bodyweight": "close-pushup"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "name": "Lower A",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "leg-press",
+                "dumbbells": "goblet",
+                "bodyweight": "chair-squat"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "rdl",
+                "dumbbells": "rdl",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "calf-machine",
+                "dumbbells": "calf-db",
+                "bodyweight": "calf"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "pallof-press",
+                "dumbbells": "deadbug",
+                "bodyweight": "deadbug"
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "name": "Upper B",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "incline-db-press",
+                "dumbbells": "floor-press",
+                "bodyweight": "pushup"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "pulldown",
+                "dumbbells": "row",
+                "bodyweight": "prone-w"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "db-overhead",
+                "dumbbells": "db-overhead",
+                "bodyweight": "pike"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "curl",
+                "dumbbells": "hammer-curl",
+                "bodyweight": null
+              },
+              "sets": 2
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "name": "Lower B",
+          "slots": [
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "loaded-split-squat",
+                "dumbbells": "loaded-split-squat",
+                "bodyweight": "split-squat"
+              },
+              "sets": 2
+            },
+            {
+              "role": "main",
+              "exercise_by_tier": {
+                "gym": "hip-thrust",
+                "dumbbells": "loaded-bridge",
+                "bodyweight": "bridge"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "ham-curl",
+                "dumbbells": "ham-walk",
+                "bodyweight": "ham-walk"
+              },
+              "sets": 2
+            },
+            {
+              "role": "accessory",
+              "exercise_by_tier": {
+                "gym": "side-plank",
+                "dumbbells": "side-plank",
+                "bodyweight": "side-plank"
+              },
+              "sets": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

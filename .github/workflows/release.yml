@@ -1,0 +1,82 @@
+name: Signed Android release
+on:
+  push:
+    tags:
+      - 'v*-build.*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gym-trainer-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Read version and check published history
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          component='(0|[1-9][0-9]{0,5})'
+          pattern="^v${component}\.${component}\.${component}-build\.[1-9][0-9]{0,9}$"
+          [[ "$GITHUB_REF_NAME" =~ $pattern ]] || { echo 'Expected tag vMAJOR.MINOR.PATCH-build.CODE'; exit 1; }
+          name="${GITHUB_REF_NAME#v}"
+          name="${name%-build.*}"
+          code="${GITHUB_REF_NAME##*.}"
+          (( code <= 2100000000 )) || { echo 'Version code is too large'; exit 1; }
+          tags="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft == false) | .tag_name')"
+          while IFS= read -r tag; do
+            if [[ "$tag" =~ $pattern ]] && (( ${tag##*.} >= code )); then
+              echo "Version code must exceed the existing release $tag"
+              exit 1
+            fi
+          done <<< "$tags"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Test and build signed APK
+        env:
+          GYM_KEYSTORE_BASE64: ${{ secrets.GYM_KEYSTORE_BASE64 }}
+          GYM_STORE_PASSWORD: ${{ secrets.GYM_STORE_PASSWORD }}
+          GYM_KEY_ALIAS: ${{ secrets.GYM_KEY_ALIAS }}
+          GYM_KEY_PASSWORD: ${{ secrets.GYM_KEY_PASSWORD }}
+          GYM_UPDATE_REPO: ${{ vars.GYM_UPDATE_REPO }}
+          VERSION_NAME: ${{ steps.version.outputs.name }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${GYM_KEYSTORE_BASE64:?Missing release keystore}" "${GYM_STORE_PASSWORD:?Missing keystore password}"
+          : "${GYM_KEY_ALIAS:?Missing key alias}" "${GYM_KEY_PASSWORD:?Missing key password}"
+          umask 077
+          GYM_KEYSTORE="$(mktemp --suffix=.jks)"
+          export GYM_KEYSTORE
+          trap 'rm -f "$GYM_KEYSTORE"' EXIT
+          printf '%s' "$GYM_KEYSTORE_BASE64" | base64 --decode > "$GYM_KEYSTORE"
+          ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease \
+            "-PgymVersionName=$VERSION_NAME" "-PgymVersionCode=$VERSION_CODE" "-PgymUpdateRepo=$GYM_UPDATE_REPO" \
+            "-PgymPrivateRepo=$GITHUB_REPOSITORY"
+          apk="app/build/outputs/apk/release/app-release.apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$apk"
+          cp "$apk" "gym-trainer-$VERSION_CODE.apk"
+      - name: Publish APK in this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "gym-trainer-$VERSION_CODE.apk" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "Gym Trainer $GITHUB_REF_NAME" \
+            --notes-file RELEASE_NOTES.md --latest
