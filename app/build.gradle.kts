@@ -12,8 +12,8 @@ android {
         minSdk = 36
         targetSdk = 36
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        versionCode = providers.gradleProperty("gymVersionCode").orElse("4").get().toInt().also { require(it in 1..2_100_000_000) }
-        versionName = providers.gradleProperty("gymVersionName").orElse("1.1.1").get().also {
+        versionCode = providers.gradleProperty("gymVersionCode").orElse("5").get().toInt().also { require(it in 1..2_100_000_000) }
+        versionName = providers.gradleProperty("gymVersionName").orElse("1.2.0").get().also {
             require(it.matches(Regex("""(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})""")))
         }
         buildConfigField("String", "UPDATE_REPO", "\"${repo("gymUpdateRepo", "")}\"")

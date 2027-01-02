@@ -14,6 +14,9 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.text.InputType
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
+import android.view.WindowManager
+import android.speech.tts.TextToSpeech
 import android.view.View
 import android.view.WindowInsets
 import android.widget.*
@@ -26,6 +29,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
 
+@android.annotation.SuppressLint("SetTextI18n") // The interface is built in code with English copy.
 class MainActivity : Activity() {
     companion object {
         private val contentReader = java.util.concurrent.Executors.newSingleThreadExecutor()
@@ -81,6 +85,17 @@ class MainActivity : Activity() {
     private val week get() = today.minusDays((today.dayOfWeek.value - 1).toLong())
     private val profile get() = journal.profile
     private var updateInProgress = false
+    // Guided follow-along state. Working sets are derived from the saved draft; only timers live here.
+    private var guidedPart = ""
+    private var guidedPhase = ""
+    private var phaseEnds = 0L
+    private var phaseLength = 0L
+    private var pausedLeft = 0L
+    private var mobilityIndex = 0
+    private var skipped = emptySet<String>()
+    private var spokenSecond = -1L
+    private var tts: TextToSpeech? = null
+    private var ttsReady = false
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -103,7 +118,15 @@ class MainActivity : Activity() {
             restStarted = state.getLong("restStarted")
             historyIndex = state.getInt("historyIndex")
             foodOffset = state.getInt("foodOffset")
+            guidedPart = state.getString("guidedPart").orEmpty()
+            guidedPhase = state.getString("guidedPhase").orEmpty()
+            phaseEnds = state.getLong("phaseEnds")
+            phaseLength = state.getLong("phaseLength")
+            pausedLeft = state.getLong("pausedLeft")
+            mobilityIndex = state.getInt("mobilityIndex")
+            skipped = state.getStringArray("skipped")?.toSet().orEmpty()
         }
+        Reminders.schedule(this)
         setContentView(label("Loading offline training guides…", 17).apply {
             setBackgroundColor(bg); gravity = Gravity.CENTER
         })
@@ -157,12 +180,20 @@ class MainActivity : Activity() {
         outState.putLong("restStarted", restStarted)
         outState.putInt("historyIndex", historyIndex)
         outState.putInt("foodOffset", foodOffset)
+        outState.putString("guidedPart", guidedPart)
+        outState.putString("guidedPhase", guidedPhase)
+        outState.putLong("phaseEnds", phaseEnds)
+        outState.putLong("phaseLength", phaseLength)
+        outState.putLong("pausedLeft", pausedLeft)
+        outState.putInt("mobilityIndex", mobilityIndex)
+        outState.putStringArray("skipped", skipped.toTypedArray())
     }
 
     private fun goBack() {
         when {
             screen == "exercise" && returnToWorkout -> { screen = "workout"; render() }
             screen == "exercise" && returnToRankings -> { screen = "rankings"; render() }
+            screen == "guided" -> exitGuided()
             screen == "workout" -> { screen = ""; tab = workoutEntryTab; render() }
             screen.isNotEmpty() -> { screen = ""; render() }
             tab != Tab.TODAY -> { tab = Tab.TODAY; render() }
@@ -234,7 +265,9 @@ class MainActivity : Activity() {
         scroll.addView(body, FrameLayout.LayoutParams(-1, -2))
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
         if (screen == "workout" && restUntil > SystemClock.elapsedRealtime()) root.addView(restBar())
-        root.addView(row().apply {
+        if (screen == "guided") window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        if (screen != "guided") root.addView(row().apply {
             setPadding(dp(6), dp(7), dp(6), dp(8))
             setBackgroundColor(surface)
             Tab.entries.forEach { item ->
@@ -260,6 +293,8 @@ class MainActivity : Activity() {
         when (screen) {
             "profile" -> showProfile()
             "workout" -> showWorkout()
+            "guided" -> showGuided()
+            "reminders" -> showReminders()
             "exercise" -> showExercise()
             "history-detail" -> showHistoryDetail()
             "settings" -> showSettings()
@@ -280,6 +315,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         if (backRegistered) onBackInvokedDispatcher.unregisterOnBackInvokedCallback(backCallback)
+        tts?.shutdown()
         super.onDestroy()
     }
 
@@ -308,7 +344,16 @@ class MainActivity : Activity() {
         workoutEntryTab = tab
         open("workout")
     }
+    private fun quickSession() = Session(QUICK_SESSION_NAME, QUICK_DAY, quickSessionIds.map(training::exercise), quickSessionIds.associateWith { 2 })
+    private fun activeSession(): Session? = if (workoutDay == QUICK_DAY) quickSession()
+        else profile?.let { p -> training.plan(p).firstOrNull { it.day == workoutDay } }
+    /** Quick home sessions use general-fitness targets whatever the plan goal, and never change the plan. */
+    private fun profileFor(session: Session?): Profile {
+        val p = profile ?: Profile(Goal.FITNESS, Experience.NEW, Equipment.BODY, 3, null)
+        return if (session?.day == QUICK_DAY) p.copy(goal = Goal.FITNESS, usePreset = false) else p
+    }
     private fun journalKey(anchor: LocalDate, session: Session): String {
+        if (session.day == QUICK_DAY) return "quick/$today"
         val p = requireNotNull(profile)
         val legacy = "$anchor/${session.day}/${p.goal.name}-${p.experience.name}-${p.equipment.name}-${p.days}"
         return training.activePreset(p)?.let { "$legacy/${it.id}" } ?: legacy
@@ -351,9 +396,17 @@ class MainActivity : Activity() {
                 else -> button("See training week", true) { tab = Tab.PLAN; render() }
             }
         }
+        body.panel {
+            text("QUICK HOME SESSION", 11, lime, true).letterSpacing = .12f
+            gap(4); text("15 minutes, no equipment", 19, bright, true)
+            gap(4); text("A short whole-body routine for days away from the gym. It goes into your history and leaves your plan unchanged.")
+            gap(10); button(if (journal.draft("quick/$today").isEmpty()) "Start quick session" else "Resume quick session") { start(quickSession()) }
+        }
+        weeklySummary()
         val recovery = journal.recovery(today)
         val foods = journal.foods(today)
         body.section("Daily check-in", "Small habits support your training.")
+        waterPanel()
         body.panel {
             text("Fuel", 19, bright, true); gap(4)
             text(if (foods.isEmpty()) "Plan a meal with a protein food, carbs and something colorful."
@@ -368,6 +421,61 @@ class MainActivity : Activity() {
             gap(6); button("Recovery guide") { open("recovery") }
         }
         body.button("Settings & updates") { open("settings") }
+    }
+
+    private fun weeklySummary() {
+        val workouts = journal.workouts()
+        val events = recordEvents(workouts) { training.exercise(it).seconds }
+        val summary = weekSummary(workouts, week, today, { training.exercise(it).seconds }, events)
+        val streak = workoutStreak(workouts.map { it.date }, profile?.let(training::plan).orEmpty().map { it.day }.toSet(), today)
+        body.panel {
+            text("THIS WEEK", 11, lime, true).letterSpacing = .12f
+            gap(6); addView(row().apply {
+                listOf("${summary.sessions}" to "sessions", "${summary.sets}" to "sets",
+                    "${number(Math.round(summary.volumeKg).toDouble())}" to "kg volume", "${summary.records}" to "PRs", "$streak" to "streak").forEach { (value, name) ->
+                    addView(column().apply {
+                        gravity = Gravity.CENTER
+                        text(value, 20, bright, true).gravity = Gravity.CENTER
+                        text(name, 11).gravity = Gravity.CENTER
+                        contentDescription = "$value $name"
+                    }, LinearLayout.LayoutParams(0, -2, 1f))
+                }
+            })
+            gap(6); text("Volume counts loaded sets as kg \u00d7 reps. The streak counts workouts in a row; planned rest days don't break it.", 12)
+        }
+    }
+
+    private fun waterPanel() {
+        val ml = journal.water(today)
+        val goal = journal.waterGoal
+        body.panel {
+            text("Water", 19, bright, true); gap(4)
+            text("${number(ml / 1000.0)} of ${number(goal / 1000.0)} L today" + if (ml >= goal) "  \u00b7  goal reached" else "")
+            gap(8); addView(ProgressBar(this@MainActivity, null, android.R.attr.progressBarStyleHorizontal).apply {
+                max = goal; progress = ml.coerceAtMost(goal); progressTintList = ColorStateList.valueOf(lime)
+                contentDescription = "Water ${ml} of ${goal} millilitres"
+            }, -1, dp(10))
+            gap(10); addView(row().apply {
+                listOf(250, 500).forEach { amount ->
+                    addView(action("+$amount ml", amount == 250) { if (save { journal.addWater(today, amount) }) render(true) },
+                        LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(6) })
+                }
+                addView(action("\u2212250") { if (save { journal.addWater(today, -250) }) render(true) }.apply { contentDescription = "Remove 250 ml" },
+                    LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(6) })
+                addView(action("Goal") { waterGoalDialog() }, LinearLayout.LayoutParams(0, -2, 1f))
+            })
+            gap(6); text("Needs vary with body size, heat and activity. Drink more when you sweat more.", 12)
+        }
+    }
+
+    private fun waterGoalDialog() {
+        val form = form()
+        val goal = form.field("Daily goal (ml, 500 to 8000)", journal.waterGoal.toString(), InputType.TYPE_CLASS_NUMBER)
+        dialog("Water goal", form) {
+            val value = goal.raw().toIntOrNull()?.takeIf { it in 500..8000 }
+            if (value == null) { goal.error = "Enter 500 to 8000 ml"; false }
+            else save { journal.waterGoal = value }.also { if (it) render(true) }
+        }
     }
 
     private fun showPlan() {
@@ -456,13 +564,20 @@ class MainActivity : Activity() {
     }
 
     private fun showWorkout() {
-        val p = profile ?: return
-        val session = training.plan(p).firstOrNull { it.day == workoutDay } ?: return
+        val session = activeSession() ?: return
+        val p = profileFor(session)
         val sets = journal.draft(workoutLogId)
-        heading("TRAIN / SESSION", session.name, "Warm up with easy movement and lighter practice sets before logging your working sets.")
+        heading("TRAIN / SESSION", session.name, if (session.day == QUICK_DAY)
+            "No equipment needed. This is logged to your history and leaves your weekly plan unchanged."
+            else "Warm up with easy movement and lighter practice sets before logging your working sets.")
         body.panel(true) {
             text("${count(sets.values.sumOf { it.size }, "working set")} logged", 21, bright, true)
             gap(5); text("Match the plan to how you feel. Stop a set before form breaks down; stop if you feel sharp or unusual pain.")
+            gap(12); button(if (sets.isEmpty()) "Start guided workout" else "Resume guided workout", true) { offerWarmUp(session) }
+            gap(6); addView(row().apply {
+                addView(action("Warm-up") { startGuided("warmup") }, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(6) })
+                addView(action("Cool-down") { startGuided("cooldown") }, LinearLayout.LayoutParams(0, -2, 1f))
+            })
         }
         val workouts = journal.workouts()
         session.exercises.forEachIndexed { index, exercise ->
@@ -492,13 +607,328 @@ class MainActivity : Activity() {
                 }
             }
         }
-        if (sets.isNotEmpty()) body.button("Finish & save workout", true) {
-            ask("Finish workout?", "The working sets you logged will be saved to Progress. Unlogged sets are not added.", "Finish workout") {
-                if (save { journal.finish(workoutLogId, session.name, today) }) {
-                    clearRest(); tab = Tab.HISTORY; screen = ""; render()
+        if (sets.isNotEmpty()) body.button("Finish & save workout", true) { finishWorkout(session) }
+    }
+
+    private fun finishWorkout(session: Session) {
+        ask("Finish workout?", "The working sets you logged will be saved to Progress. Unlogged sets are not added.", "Finish workout") {
+            if (save { journal.finish(workoutLogId, session.name, today) }) {
+                clearRest(); RestNotification.endSession(this)
+                AlertDialog.Builder(this).setTitle("Workout saved")
+                    .setMessage("Cool down for about 3 minutes? Easy walking and gentle stretches help you settle after training.")
+                    .setNegativeButton("Skip") { _, _ -> guidedPart = ""; tab = Tab.HISTORY; screen = ""; render() }
+                    .setPositiveButton("Cool down") { _, _ -> startGuided("cooldown") }
+                    .setCancelable(false).show()
+            }
+        }
+    }
+
+    private fun workList(session: Session, p: Profile) = session.exercises.map { it to training.prescription(p, it, session).sets }
+
+    private fun offerWarmUp(session: Session) {
+        if (journal.draft(workoutLogId).isNotEmpty()) { startGuided("work"); return }
+        val minutes = (warmUp(session.exercises).sumOf { it.seconds } + 59) / 60
+        AlertDialog.Builder(this).setTitle("Warm up first?")
+            .setMessage("A $minutes-minute follow-along warm-up gets your joints and muscles ready. It is not logged as working sets.")
+            .setNegativeButton("Skip warm-up") { _, _ -> startGuided("work") }
+            .setPositiveButton("Warm up") { _, _ -> startGuided("warmup") }.show()
+    }
+
+    private fun startGuided(part: String) {
+        guidedPart = part; mobilityIndex = 0; pausedLeft = 0; spokenSecond = -1
+        if (part == "warmup") skipped = emptySet()
+        if (journal.voiceCues) ensureTts()
+        screen = "guided"
+        if (part == "work") enterReady() else beginMove()
+        render()
+    }
+
+    private fun exitGuided() {
+        val cooledDown = guidedPart == "cooldown" && journal.draft(workoutLogId).isEmpty()
+        guidedPart = ""; guidedPhase = ""; pausedLeft = 0
+        RestNotification.endSession(this)
+        if (restUntil > SystemClock.elapsedRealtime()) RestNotification.show(this, restStarted, restUntil)
+        if (cooledDown) { tab = Tab.HISTORY; screen = "" } else screen = "workout"
+        render()
+    }
+
+    private fun timer(millis: Long) {
+        phaseLength = millis; phaseEnds = SystemClock.elapsedRealtime() + millis; pausedLeft = 0; spokenSecond = -1
+    }
+    private fun moves(session: Session) = if (guidedPart == "warmup") warmUp(session.exercises) else coolDown(session.exercises)
+    private fun beginMove() {
+        val move = moves(activeSession() ?: return).getOrNull(mobilityIndex) ?: return
+        guidedPhase = "move"; timer(move.seconds * 1000L)
+        speak(move.name)
+    }
+    private fun nextMove() {
+        val session = activeSession() ?: return
+        mobilityIndex++
+        if (mobilityIndex < moves(session).size) { cue(); beginMove(); return }
+        if (guidedPart == "warmup") {
+            speak("Warm-up complete"); cue()
+            guidedPart = "work"; enterReady()
+        } else {
+            speak("Cool-down complete. Well done."); cue()
+            exitGuided(); return
+        }
+    }
+    private fun guidedStep(): Pair<GuidedStep, Prescription>? {
+        val session = activeSession() ?: return null
+        val p = profileFor(session)
+        val step = nextGuidedStep(workList(session, p), journal.draft(workoutLogId), skipped) ?: return null
+        return step to training.prescription(p, step.exercise, session)
+    }
+    private fun enterReady() {
+        guidedPhase = if (guidedStep() == null) "done" else "ready"
+        pausedLeft = 0
+    }
+    private fun beginLead() { guidedPhase = "lead"; timer(3_000) }
+    private fun beginWork() {
+        val (step, target) = guidedStep() ?: run { enterReady(); return }
+        guidedPhase = "work"
+        val hold = holdSeconds(step.exercise, target)
+        if (hold > 0) timer(hold * 1000L) else { phaseEnds = SystemClock.elapsedRealtime(); phaseLength = 0; pausedLeft = 0 }
+        speak("Go"); cue()
+    }
+    /** Logs a timed set; [elapsed] is the total time held across both sides. */
+    private fun logHold(elapsed: Long) {
+        val (step, target) = guidedStep() ?: return
+        val perSide = if (step.exercise.perSide) elapsed / 2 else elapsed
+        val seconds = (perSide / 1000).toInt().coerceIn(1, 1800)
+        val last = journal.draft(workoutLogId)[step.exercise.id]?.lastOrNull()
+            ?: journal.workouts().firstNotNullOfOrNull { it.movements[step.exercise.id] }?.lastOrNull()
+        if (logSet(step.exercise, target, SetEntry(seconds, last?.kg ?: 0.0, null))) startRestPhase() else enterReady()
+    }
+    private fun startRestPhase() {
+        val next = guidedStep()
+        if (next == null) {
+            clearRest(); guidedPhase = "done"; speak("All planned sets are done. Great work."); cue()
+        } else {
+            guidedPhase = "rest"; phaseEnds = restUntil; phaseLength = restUntil - restStarted; pausedLeft = 0; spokenSecond = -1
+            speak("Rest. Next up: ${next.first.exercise.name}")
+        }
+        render()
+    }
+    private fun afterRest() { clearRest(); beginLead(); render() }
+    private fun phaseFinished() {
+        when (guidedPhase) {
+            "move" -> { nextMove(); render() }
+            "lead" -> { beginWork(); render() }
+            "work" -> logHold(phaseLength)
+            "rest" -> afterRest()
+        }
+    }
+    private fun togglePause() {
+        val now = SystemClock.elapsedRealtime()
+        if (pausedLeft > 0) {
+            phaseEnds = now + pausedLeft; pausedLeft = 0
+            if (guidedPhase == "rest") {
+                restUntil = phaseEnds; restStarted = phaseEnds - phaseLength
+                RestNotification.show(this, restStarted, restUntil)
+            }
+        } else {
+            pausedLeft = (phaseEnds - now).coerceAtLeast(1)
+            if (guidedPhase == "rest") RestNotification.clear(this)
+        }
+        render()
+    }
+    private fun ensureTts() {
+        if (tts == null) tts = TextToSpeech(applicationContext) { ttsReady = it == TextToSpeech.SUCCESS }
+    }
+    private fun speak(text: String) {
+        if (ttsReady && journal.voiceCues) tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "cue")
+    }
+    private fun cue(strong: Boolean = true) {
+        if (::content.isInitialized) content.performHapticFeedback(if (strong) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.CLOCK_TICK)
+    }
+
+    private fun showGuided() {
+        val session = activeSession() ?: run { guidedPart = ""; screen = ""; showToday(); return }
+        val p = profileFor(session)
+        val work = workList(session, p)
+        val draft = journal.draft(workoutLogId)
+        val (done, total) = guidedProgress(work, draft)
+        val mobility = guidedPart != "work"
+        body.addView(row().apply {
+            addView(action("\u2039  Exit") { goBack() }, LinearLayout.LayoutParams(-2, -2))
+            addView(View(this@MainActivity), LinearLayout.LayoutParams(0, 1, 1f))
+            addView(CheckBox(this@MainActivity).apply {
+                text = "Voice"; setTextColor(bright); isChecked = journal.voiceCues
+                contentDescription = getString(R.string.voice_cues)
+                setOnCheckedChangeListener { _, on -> if (save { journal.voiceCues = on } && on) ensureTts() }
+            })
+        })
+        body.gap(14)
+        val kicker = body.text("", 12, lime, true).apply { letterSpacing = .14f }
+        body.gap(4)
+        val title = body.text("", 30, bright, true)
+        body.gap(4)
+        val detail = body.text("", 15)
+        val clock = label("", 72, lime, true).apply { gravity = Gravity.CENTER; contentDescription = "Timer" }
+        body.gap(10); body.addView(clock, -1, -2)
+        var countdown = false
+        var countUp = false
+        var notice = ""
+        if (mobility) {
+            val list = moves(session)
+            val move = list[mobilityIndex.coerceIn(0, list.lastIndex)]
+            kicker.text = "${if (guidedPart == "warmup") "WARM-UP" else "COOL-DOWN"}   /   ${mobilityIndex + 1} OF ${list.size}"
+            title.text = move.name; detail.text = move.cue
+            countdown = true; notice = move.name
+            list.getOrNull(mobilityIndex + 1)?.let { body.gap(6); body.text("Next: ${it.name}", 14, bright).gravity = Gravity.CENTER }
+            body.gap(16)
+            body.button(if (pausedLeft > 0) "Resume" else "Pause", true) { togglePause() }
+            body.gap(6); body.button("Next move") { nextMove(); render() }
+            body.gap(6); body.button(if (guidedPart == "warmup") "Skip warm-up" else "End cool-down") {
+                if (guidedPart == "warmup") { guidedPart = "work"; enterReady(); render() } else exitGuided()
+            }
+        } else {
+            val next = guidedStep()
+            kicker.text = "GUIDED   /   $done OF $total SETS LOGGED"
+            if (next == null || guidedPhase == "done") {
+                guidedPhase = "done"
+                title.text = "All planned sets done"
+                detail.text = if (draft.isEmpty()) "No sets were logged. You can go back and pick up any exercise."
+                    else "Save the session to Progress, then cool down."
+                notice = "All sets done"
+                body.gap(12)
+                if (draft.isNotEmpty()) { body.button("Finish & save workout", true) { finishWorkout(session) }; body.gap(6) }
+                body.button("Back to session") { exitGuided() }
+            } else {
+                val (step, target) = next
+                val ex = step.exercise
+                val hold = holdSeconds(ex, target)
+                val unit = if (ex.seconds) "sec" else "reps"
+                val goal = "${target.low}\u2013${target.high} $unit${if (ex.perSide) " / side" else ""}"
+                when (guidedPhase) {
+                    "rest" -> {
+                        title.text = "Rest"; countdown = true; notice = "Rest"
+                        detail.text = "Breathe and reset. The next set starts automatically."
+                        body.gap(10)
+                        body.panel {
+                            text("NEXT UP  /  SET ${step.set} OF ${step.sets}", 11, lime, true)
+                            gap(4); text(ex.name, 19, bright, true); text(goal, 14)
+                            gap(8); addView(demo(ex.id, small = true))
+                        }
+                        body.button(if (pausedLeft > 0) "Resume" else "Pause") { togglePause() }
+                        body.gap(6); body.addView(row().apply {
+                            addView(action("+15 s") {
+                                restUntil += 15_000; phaseEnds = restUntil; phaseLength += 15_000
+                                if (pausedLeft > 0) pausedLeft += 15_000 else RestNotification.show(this@MainActivity, restStarted, restUntil)
+                                render()
+                            }, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(6) })
+                            addView(action("Skip rest", true) { afterRest() }, LinearLayout.LayoutParams(0, -2, 1f))
+                        })
+                    }
+                    else -> {
+                        title.text = ex.name
+                        detail.text = "Set ${step.set} of ${step.sets}  \u00b7  $goal" +
+                            (target.reserve?.let { "  \u00b7  stop with $it in reserve" } ?: "")
+                        notice = "${ex.name}: set ${step.set} of ${step.sets}"
+                        body.gap(10); body.addView(demo(ex.id))
+                        body.gap(8); body.text(ex.cues.first(), 14, bright)
+                        body.gap(12)
+                        when (guidedPhase) {
+                            "lead" -> { countdown = true; kicker.text = "GET READY" }
+                            "work" -> if (hold > 0) {
+                                countdown = true
+                                if (ex.perSide) body.text("Switch sides halfway.", 14)
+                                body.button("End hold early", true) { logHold(SystemClock.elapsedRealtime() - (phaseEnds - phaseLength)) }
+                            } else {
+                                countUp = true
+                                body.button("Log this set", true) {
+                                    val previous = draft[ex.id]?.lastOrNull() ?: journal.workouts().firstNotNullOfOrNull { it.movements[ex.id] }?.lastOrNull()
+                                    setDialog(ex, target, previous) { startRestPhase() }
+                                }
+                            }
+                            else -> {
+                                guidedPhase = "ready"
+                                clock.text = if (hold > 0) "${hold}s" else "${target.high}"
+                                body.button("Start set", true) { beginLead(); render() }
+                            }
+                        }
+                        if (countdown) { body.gap(6); body.button(if (pausedLeft > 0) "Resume" else "Pause") { togglePause() } }
+                        body.gap(6); body.button("Skip exercise") { skipped = skipped + ex.id; clearRest(); enterReady(); render() }
+                    }
                 }
             }
         }
+        body.gap(14)
+        body.addView(ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+            max = if (mobility) moves(session).size else total.coerceAtLeast(1)
+            progress = if (mobility) mobilityIndex else done
+            progressTintList = ColorStateList.valueOf(lime)
+            contentDescription = if (mobility) "Move ${mobilityIndex + 1} of ${moves(session).size}" else "$done of $total sets logged"
+        }, -1, dp(10))
+        if (guidedPhase != "rest" && notice.isNotEmpty()) RestNotification.showSession(this,
+            if (mobility) RestNotification.SessionProgress(if (guidedPart == "warmup") "Warm-up" else "Cool-down", mobilityIndex, moves(session).size)
+            else RestNotification.SessionProgress(session.name, done, total), notice)
+        if (!countdown && !countUp) return
+        clock.post(object : Runnable {
+            override fun run() {
+                if (!clock.isAttachedToWindow || screen != "guided") return
+                val now = SystemClock.elapsedRealtime()
+                if (countUp) {
+                    val secs = (now - phaseEnds) / 1000
+                    clock.text = "${secs / 60}:${(secs % 60).toString().padStart(2, '0')}"
+                    clock.postDelayed(this, 250); return
+                }
+                val left = if (pausedLeft > 0) pausedLeft else phaseEnds - now
+                if (pausedLeft == 0L && left <= 0) { phaseFinished(); return }
+                val secs = (left + 999) / 1000
+                clock.text = if (pausedLeft > 0) "Paused" else if (secs >= 60) "${secs / 60}:${(secs % 60).toString().padStart(2, '0')}" else "$secs"
+                if (pausedLeft == 0L && secs != spokenSecond) {
+                    spokenSecond = secs
+                    val half = (phaseLength / 2 + 999) / 1000
+                    when {
+                        guidedPhase == "lead" -> { cue(false); speak("$secs") }
+                        secs <= 3 -> cue(false)
+                        guidedPhase == "work" && guidedStep()?.first?.exercise?.perSide == true && secs == half -> { cue(); speak("Switch sides") }
+                    }
+                }
+                clock.postDelayed(this, 200)
+            }
+        })
+    }
+
+    /** Looping form demo from assets/demos/<id>.webp. Tap to pause; stays still when system animations are off. */
+    private fun demo(id: String, small: Boolean = false): View {
+        val width = if (small) dp(160) else resources.displayMetrics.widthPixels - dp(40)
+        val frame = FrameLayout(this).apply {
+            background = shape(Color.rgb(238, 243, 234), 16); clipToOutline = true
+            contentDescription = getString(R.string.form_demo)
+            layoutParams = LinearLayout.LayoutParams(-2, -2)
+        }
+        val image = ImageView(this).apply {
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        frame.addView(image, FrameLayout.LayoutParams(width, width * 208 / 320))
+        val assets = applicationContext.assets
+        contentReader.execute {
+            val drawable = runCatching {
+                android.graphics.ImageDecoder.decodeDrawable(android.graphics.ImageDecoder.createSource(assets, "demos/$id.webp"))
+            }.getOrNull()
+            runOnUiThread {
+                if (drawable == null) {
+                    frame.removeAllViews()
+                    frame.addView(label("Demo coming soon. Follow the form steps below.", 14, darkInk).apply {
+                        gravity = Gravity.CENTER; setPadding(dp(12), dp(12), dp(12), dp(12))
+                    }, FrameLayout.LayoutParams(width, if (small) -2 else width * 208 / 320))
+                    return@runOnUiThread
+                }
+                image.setImageDrawable(drawable)
+                val animated = drawable as? android.graphics.drawable.AnimatedImageDrawable ?: return@runOnUiThread
+                if (android.animation.ValueAnimator.areAnimatorsEnabled() && image.isAttachedToWindow) animated.start()
+                image.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+                    override fun onViewAttachedToWindow(v: View) { if (android.animation.ValueAnimator.areAnimatorsEnabled()) animated.start() }
+                    override fun onViewDetachedFromWindow(v: View) = animated.stop()
+                })
+                frame.setOnClickListener { if (animated.isRunning) animated.stop() else animated.start() }
+            }
+        }
+        return frame
     }
 
     private fun restBar() = row().apply {
@@ -526,6 +956,7 @@ class MainActivity : Activity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 63) render(true)
         if (requestCode == 62 && RestNotification.hasPermission(this)) {
             RestNotification.show(this, restStarted, restUntil)
             render(true)
@@ -565,7 +996,35 @@ class MainActivity : Activity() {
         return parsed?.toDouble()?.takeIf { position.index == raw().length }
     }
     private val decimal = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
-    private fun setDialog(exercise: Exercise, target: Prescription, previous: SetEntry?) {
+    /** Records a completed set, starts rest and celebrates any new personal record. */
+    private fun logSet(exercise: Exercise, target: Prescription, entry: SetEntry): Boolean {
+        val history = journal.workouts().mapNotNull { it.movements[exercise.id] }.flatten() +
+            journal.draft(workoutLogId)[exercise.id].orEmpty()
+        val records = newRecords(recordOf(history, exercise.seconds), entry, exercise.seconds)
+        if (!save { journal.recordSet(workoutLogId, exercise.id, entry) }) return false
+        restStarted = SystemClock.elapsedRealtime()
+        restUntil = restStarted + target.rest * 1000L
+        RestNotification.show(this, restStarted, restUntil)
+        if (records.isNotEmpty()) celebrate(exercise, entry, records)
+        return true
+    }
+
+    private fun celebrate(exercise: Exercise, entry: SetEntry, records: List<RecordKind>) {
+        content.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        speak("New personal record")
+        val lines = records.map {
+            when (it) {
+                RecordKind.ESTIMATED_MAX -> "Estimated one-rep max: ${number(estimatedOneRepMax(entry, false)!!)} kg"
+                RecordKind.HEAVIEST -> "Best loaded set: ${number(entry.kg)} kg \u00d7 ${entry.quantity}"
+                RecordKind.UNLOADED -> if (exercise.seconds) "Longest hold: ${entry.quantity} s" else "Most bodyweight reps: ${entry.quantity}"
+            }
+        }
+        AlertDialog.Builder(this).setTitle("\ud83c\udfc6  New personal record")
+            .setMessage("${exercise.name}\n\n${lines.joinToString("\n")}\n\nNice work. Keep the next sets just as clean.")
+            .setPositiveButton("Keep going", null).show()
+    }
+
+    private fun setDialog(exercise: Exercise, target: Prescription, previous: SetEntry?, after: () -> Unit = { render(true) }) {
         val form = form()
         val quantity = form.field(if (exercise.seconds) if (exercise.perSide) "Seconds per side" else "Seconds" else if (exercise.perSide) "Reps per side" else "Reps",
             (previous?.quantity ?: target.low).toString(), InputType.TYPE_CLASS_NUMBER)
@@ -584,14 +1043,7 @@ class MainActivity : Activity() {
                 q == null -> { quantity.error = if (exercise.seconds) "Enter 1 to 1800 seconds" else "Enter 1 to 200 reps"; false }
                 kg == null -> { load.error = "Enter a weight between 0 and 1000 kg"; false }
                 rir != null && r == null -> { rir.error = "Enter a number from 0 to 10"; false }
-                else -> save { journal.recordSet(workoutLogId, exercise.id, SetEntry(q, kg, r)) }.also {
-                    if (it) {
-                        restStarted = SystemClock.elapsedRealtime()
-                        restUntil = restStarted + target.rest * 1000L
-                        RestNotification.show(this, restStarted, restUntil)
-                        render(true)
-                    }
-                }
+                else -> logSet(exercise, target, SetEntry(q, kg, r)).also { if (it) after() }
             }
         }
     }
@@ -652,10 +1104,12 @@ class MainActivity : Activity() {
 
     private fun showExercise() {
         val ex = training.exercise(exerciseId)
-        val p = profile ?: Profile(Goal.MUSCLE, Experience.NEW, Equipment.GYM, 3, null)
-        val session = if (returnToWorkout) training.plan(p).firstOrNull { it.day == workoutDay } else null
+        val session = if (returnToWorkout) activeSession() else null
+        val p = if (session != null) profileFor(session) else profile ?: Profile(Goal.MUSCLE, Experience.NEW, Equipment.GYM, 3, null)
         val target = training.prescription(p, ex, session)
         heading("${ex.muscle.label.uppercase(locale)} / FORM GUIDE", ex.name, training.gear(ex))
+        body.addView(demo(ex.id)); body.gap(4)
+        body.text("Tap the demo to pause or play. It follows your system animation setting.", 12); body.gap(12)
         body.panel(true) {
             text("Working sets", 21, bright, true); gap(5); text(targetLine(ex, target), 16, lime, true)
             gap(5); text("Primary: ${training.muscleNames(ex.primary)}")
@@ -864,6 +1318,18 @@ class MainActivity : Activity() {
             gap(10); button("Recovery check-in") { checkinDialog() }
             gap(6); button("Recovery guide") { open("recovery") }
         }
+        weeklySummary()
+        body.section("Training calendar", "Last 13 weeks. Brighter squares mean more working sets.")
+        body.panel {
+            val daily = dailySets(workouts)
+            val active = daily.keys.count { it > today.minusWeeks(13) }
+            addView(HeatmapView(this@MainActivity, daily, today, 13, border, lime, bright).apply {
+                contentDescription = "Training calendar: workouts on $active days in the last 13 weeks"
+            }, -1, -2)
+            gap(6); text("Mon at the top, this week on the right. Today is outlined.", 12)
+        }
+        personalRecords(workouts)
+        bodyLog()
         body.section("Workout history")
         if (workouts.isEmpty()) body.panel { text("Finish a workout to see your actual sets, reps and load here.") }
         workouts.take(30).forEachIndexed { index, item ->
@@ -885,6 +1351,126 @@ class MainActivity : Activity() {
             }
         }
         if (checkins.size > 14) body.text("Showing the latest 14 check-ins.")
+    }
+
+    private fun personalRecords(workouts: List<Workout>) {
+        body.section("Personal records", "From your completed sets. Estimated 1RM uses loaded sets of up to 12 reps.")
+        val best = workouts.flatMap { it.movements.entries }.groupBy({ it.key }, { it.value }).map { (id, lists) ->
+            val ex = training.exercise(id)
+            ex to recordOf(lists.flatten(), ex.seconds)
+        }.sortedBy { it.first.name }
+        if (best.isEmpty()) { body.panel { text("Finish a workout and your best sets will appear here.") }; return }
+        body.panel {
+            best.forEachIndexed { i, (ex, record) ->
+                if (i > 0) gap(10)
+                text(ex.name, 16, bright, true)
+                text(listOfNotNull(
+                    record.estimatedMax?.let { "e1RM ${number(Math.round(it * 10) / 10.0)} kg" },
+                    record.heaviest?.let { "best ${number(it.kg)} kg \u00d7 ${it.quantity}" },
+                    record.bestUnloaded?.let { if (ex.seconds) "longest $it s" else "most reps $it" }
+                ).joinToString("  \u00b7  "), 13)
+            }
+        }
+    }
+
+    private val bodyLabels = mapOf("weight" to "Body weight (kg)", "waist" to "Waist (cm)", "chest" to "Chest (cm)",
+        "arm" to "Upper arm (cm)", "hips" to "Hips (cm)", "thigh" to "Thigh (cm)")
+
+    private fun bodyLog() {
+        val entries = journal.body()
+        body.section("Body log", "Weight and tape measurements. Trends over weeks matter more than single days.")
+        body.panel {
+            button("Log weight & measurements", true) { bodyDayChooser() }
+            if (entries.isEmpty()) { gap(8); text("Add your first entry. Measure at the same time of day, relaxed, with the tape snug but not tight.") }
+            BodyEntry.fields.forEach { field ->
+                val points = entries.mapNotNull { (d, e) -> e.value(field)?.let { d to it } }
+                if (points.isEmpty()) return@forEach
+                gap(14); text(bodyLabels.getValue(field), 15, bright, true)
+                val change = points.last().second - points.first().second
+                text("Latest ${number(points.last().second)}" + if (points.size > 1) "  \u00b7  ${if (change >= 0) "+" else "\u2212"}${number(Math.abs(change))} since ${date(points.first().first)}" else "", 13)
+                if (points.size > 1) {
+                    gap(6); addView(LineChartView(this@MainActivity, points.takeLast(60), lime, border, muted).apply {
+                        contentDescription = "${bodyLabels.getValue(field)} chart from ${number(points.first().second)} to ${number(points.last().second)}"
+                    }, -1, -2)
+                }
+            }
+        }
+    }
+
+    private fun bodyDayChooser() {
+        val names = (0..30).map { when (it) { 0 -> "Today"; 1 -> "Yesterday"; else -> "$it days ago" } }.toTypedArray()
+        AlertDialog.Builder(this).setTitle("Which day?").setItems(names) { _, i -> bodyDialog(today.minusDays(i.toLong())) }
+            .setNegativeButton("Cancel", null).show()
+    }
+
+    private fun bodyDialog(day: LocalDate) {
+        val old = journal.body(day) ?: BodyEntry()
+        val form = form()
+        form.text("Leave a field blank to clear it. Saved for ${date(day)}.", 13); form.gap(6)
+        val inputs = BodyEntry.fields.associateWith { form.field(bodyLabels.getValue(it), old.value(it)?.let(::number).orEmpty(), decimal) }
+        dialog("Body log", form) {
+            val values = inputs.mapValues { (field, input) ->
+                val v = input.decimal()
+                val limit = if (field == "weight") 1000.0 else 300.0
+                if (input.raw().isNotEmpty() && (v == null || v <= 0.0 || v > limit)) { input.error = "Enter a positive number, or leave blank"; return@dialog false }
+                v
+            }
+            save { journal.saveBody(day, BodyEntry(values["weight"], values["waist"], values["chest"], values["arm"], values["hips"], values["thigh"])) }
+                .also { if (it) render(true) }
+        }
+    }
+
+    private fun showReminders() {
+        val saved = journal.reminders
+        heading("APP / REMINDERS", "Workout reminders", "A nudge on the days you choose. Nothing leaves this device.")
+        val days = mutableSetOf<DayOfWeek>().apply { addAll(saved.days.ifEmpty { profile?.let(training::plan).orEmpty().map { DayOfWeek.of(it.day + 1) } }) }
+        var hour = saved.hour
+        var minute = saved.minute
+        body.panel {
+            val enabled = CheckBox(this@MainActivity).apply { text = "Remind me to train"; setTextColor(bright); isChecked = saved.enabled; id = R.id.reminder_enabled }
+            addView(enabled)
+            gap(8); text("Days", 15, bright, true)
+            DayOfWeek.entries.forEach { day ->
+                addView(CheckBox(this@MainActivity).apply {
+                    text = day.getDisplayName(TextStyle.FULL, locale); setTextColor(bright); isChecked = day in days
+                    setOnCheckedChangeListener { _, on -> if (on) days += day else days -= day }
+                })
+            }
+            gap(8)
+            val time = action("Time: %02d:%02d".format(locale, hour, minute)) {}
+            time.setOnClickListener {
+                android.app.TimePickerDialog(this@MainActivity, { _, h, m ->
+                    hour = h; minute = m; time.text = "Time: %02d:%02d".format(locale, h, m)
+                }, hour, minute, android.text.format.DateFormat.is24HourFormat(this@MainActivity)).show()
+            }
+            addView(time)
+            gap(10); button("Save reminders", true) {
+                if (enabled.isChecked && days.isEmpty()) { message("Choose a day", "Pick at least one day for reminders."); return@button }
+                if (save { journal.reminders = ReminderSettings(enabled.isChecked, days.toSet(), hour, minute) }) {
+                    Reminders.schedule(this@MainActivity)
+                    if (enabled.isChecked && !RestNotification.hasPermission(this@MainActivity))
+                        requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 63)
+                    Toast.makeText(this@MainActivity, if (enabled.isChecked) "Reminders saved" else "Reminders off", Toast.LENGTH_SHORT).show()
+                    render(true)
+                }
+            }
+        }
+        body.panel {
+            text("Delivery", 17, bright, true); gap(4)
+            text(when {
+                !RestNotification.hasPermission(this@MainActivity) -> "Notifications are off for this app, so reminders can't appear."
+                Reminders.canUseExact(this@MainActivity) -> "Exact timing is allowed. Reminders arrive at the chosen minute and return after a restart."
+                else -> "Reminders arrive within about 10 minutes of the chosen time and return after a restart. Allow exact alarms for on-the-minute timing."
+            })
+            if (!Reminders.canUseExact(this@MainActivity)) {
+                gap(8); button("Allow exact timing") {
+                    startActivity(Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))
+                }
+            }
+            if (!RestNotification.hasPermission(this@MainActivity)) {
+                gap(8); button("Allow notifications") { requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 63) }
+            }
+        }
     }
 
     private fun showHistoryDetail() {
@@ -916,11 +1502,17 @@ class MainActivity : Activity() {
             }
         }
         body.panel {
+            text(getString(R.string.workout_reminders), 22, bright, true); gap(4)
+            text(journal.reminders.let { r -> if (!r.enabled || r.days.isEmpty()) "Off" else
+                r.days.sorted().joinToString(", ") { it.getDisplayName(TextStyle.SHORT, locale) } + " at %02d:%02d".format(locale, r.hour, r.minute) })
+            gap(8); button("Set reminders") { open("reminders") }
+        }
+        body.panel {
             text("On-device data", 22, bright, true); gap(5)
             text("No account, analytics or cloud backup. Clearing app data or uninstalling removes your logs.")
             gap(8); button("Erase local journal") {
                 ask("Erase all local data?", "This permanently removes your profile and training, food and recovery logs.", "Erase data") {
-                    if (save { journal.clear() }) { clearRest(); tab = Tab.TODAY; screen = ""; render() }
+                    if (save { journal.clear() }) { clearRest(); Reminders.schedule(this@MainActivity); tab = Tab.TODAY; screen = ""; render() }
                 }
             }
         }

@@ -1,6 +1,6 @@
 # Gym Trainer
 
-An Android training journal for adults who want a repeatable routine. Choose a goal, equipment, experience, and 2–5 training days or an optional goal-based preset. Today highlights the schedule, Train shows working sets and progression, Library ranks movements by muscle and gear, Fuel includes meal examples and a calculator, and Progress surfaces workouts and recovery check-ins. No account, analytics, backend or cloud backup. App data is stored on the phone and is lost on uninstall or erase; updating with the same signing key preserves it.
+An Android training journal for adults who want a repeatable routine. Choose a goal, equipment, experience, and 2–5 training days or an optional goal-based preset. Today highlights the schedule, water and a quick no-equipment session, Train shows working sets, a guided follow-along mode with warm-up and cool-down, and progression, Library ranks movements by muscle and gear, Fuel includes meal examples and a calculator, and Progress surfaces a weekly summary, streak, training calendar, personal records, body-log charts, workouts and recovery check-ins. Technique screens include looping form demos (original CC0 artwork in `app/src/main/assets/demos/`). Optional reminders run on-device. No account, analytics, backend or cloud backup. App data is stored on the phone and is lost on uninstall or erase; updating with the same signing key preserves it.
 
 ## Build and install locally
 
@@ -21,7 +21,7 @@ python3 tools/verify_preview.py emulator-5554 /path/to/screenshots
 
 The smoke test clears the preview journal on that emulator and creates sample entries. Use a disposable emulator with gesture navigation enabled; the test exercises system back, rotation, notification denial and approval, and large text. If the emulator cannot dispatch edge gestures, pass `--back-key` to verify system back via a key event instead.
 
-Pass `--upgrade-from /path/to/older-debug.apk` to verify that a journal entry survives an in-place upgrade from an older preview build signed with the same local debug key.
+Pass `--reboot` to also restart the emulator and confirm reminder alarms are restored. Pass `--upgrade-from /path/to/older-debug.apk` to verify that a journal entry survives an in-place upgrade from an older preview build signed with the same local debug key.
 
 Run the Android journal persistence tests on a disposable API 36 emulator with `ANDROID_SERIAL=emulator-5554 ./gradlew :app:connectedDebugAndroidTest`. These tests store fixture data in separate preferences, not in the app journal.
 
@@ -42,6 +42,8 @@ The tag-triggered release workflow is disabled while releases are signed locally
 ## Training and data notes
 
 - Start with easy loads and leave reps in reserve. Use the rest timer as a guide rather than a deadline. The app suggests progression only after logged results support it; it does not promise faster results or replace a coach or clinician.
+- Guided mode works out the next set from the saved draft, so pausing, rotating or reopening the app never repeats a logged set. Spoken cues use the device's own text-to-speech engine and are off by default.
+- Reminders use exact alarms only if you allow them in system settings. Otherwise Android delivers them within a short window.
 - Tap **Notify** next to the active rest timer if you want to see its countdown and progress in the Android notification shade. The in-app countdown works without notification permission.
 - Use the equipment filter and alternatives when a movement does not fit. The app is a text technique guide, not motion analysis or medical advice.
 - Food totals are based only on entries with values supplied. The optional education-only calculator doesn't save inputs, set calorie limits, or recommend restricting intake to ineligible users.

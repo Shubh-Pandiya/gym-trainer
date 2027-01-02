@@ -5,4 +5,9 @@
     <string name="rest_between_sets">Rest between working sets</string>
     <string name="use_program_preset">Use the recommended program preset</string>
     <string name="confirm_calculator_audience">I am 18 or older and none of the exclusions above apply</string>
+    <string name="workout_reminders">Workout reminders</string>
+    <string name="reminder_title">Time to train</string>
+    <string name="reminder_text">Your next workout is ready in Gym Trainer.</string>
+    <string name="voice_cues">Spoken cues (uses your device\'s text-to-speech)</string>
+    <string name="form_demo">Animated form demonstration</string>
 </resources>

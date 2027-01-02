@@ -5,4 +5,5 @@
     <item type="id" name="profile_days" />
     <item type="id" name="profile_focus" />
     <item type="id" name="profile_preset" />
+    <item type="id" name="reminder_enabled" />
 </resources>

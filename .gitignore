@@ -7,3 +7,4 @@ local.properties
 *.p12
 .idea/
 .DS_Store
+__pycache__/

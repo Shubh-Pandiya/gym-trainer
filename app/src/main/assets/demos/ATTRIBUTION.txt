@@ -1,0 +1,8 @@
+Gym Trainer exercise illustrations
+
+Original artwork drawn with the bundled generate_visuals.py script.
+No third-party exercise photos, videos, or illustrations were used.
+
+The 45 exercise animations and the companion contact sheet are made
+available under CC0 1.0 Universal (SPDX: CC0-1.0). Attribution is not
+required. License text: https://creativecommons.org/publicdomain/zero/1.0/legalcode

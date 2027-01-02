@@ -1,3 +1,14 @@
+## Gym Trainer 1.2.0
+
+- Follow along in a full-screen guided workout that goes set by set, with a countdown for each hold, automatic rest, haptics and optional spoken cues. On Android 16 the session and rest countdown appear as a Live Update.
+- Each exercise's technique screen now has a looping animated form demo, and the guided workout shows the next exercise's demo while you rest.
+- Warm-up and cool-down routines are offered before and after a guided workout. They can be skipped and are never logged as working sets.
+- A 15-minute quick home session needs no equipment. You can start it from Today, it is saved to your history, and it doesn't change your plan.
+- You get a personal-record celebration when a logged set beats your estimated 1RM, best loaded set, or most reps or longest hold. Progress lists your records.
+- Progress now shows a weekly summary, a workout streak (planned rest days don't break it), a 13-week training calendar, and weight and tape-measurement charts. Check-in body weights are moved into the new body log.
+- Track water on Today against a daily goal.
+- Set workout reminders for the days and time you choose. They use exact timing if you allow it, or arrive within about 10 minutes otherwise, and they're restored after a restart or update.
+
 ## Gym Trainer 1.1.1
 
 - Rotating the device during plan setup preserves unsaved selections, including whether to use a program preset.

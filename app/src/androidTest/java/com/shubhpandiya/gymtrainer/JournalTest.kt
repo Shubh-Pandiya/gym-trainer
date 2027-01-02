@@ -106,4 +106,31 @@ class JournalTest {
         assertEquals(Recovery(null, null, 3, ""), reopened.recovery(date))
         assertEquals(listOf(set), reopened.draft("a")["row"])
     }
+
+    @Test fun recoveryWeightsMigrateToTheBodyLogAndStaySingleSourced() {
+        val prefs = context.getSharedPreferences("journal", Context.MODE_PRIVATE)
+        assertTrue(prefs.edit().putString("data", """{"recovery":{"$date":{"weight":80.5,"sleep":7,"energy":4,"note":"ok"}}}""").commit())
+        val journal = Journal(context)
+        assertEquals(Recovery(80.5, 7.0, 4, "ok"), journal.recovery(date))
+        assertEquals(listOf(date to BodyEntry(weight = 80.5)), journal.body())
+        assertFalse(prefs.getString("data", "")!!.contains("\"recovery\":{\"$date\":{\"weight\""))
+
+        journal.saveBody(date, BodyEntry(weight = 80.0, waist = 84.0))
+        assertEquals(80.0, Journal(context).recovery(date)!!.weight!!, 0.0)
+        journal.saveRecovery(date, Recovery(79.5, 7.0, 4, "ok"))
+        assertEquals(BodyEntry(weight = 79.5, waist = 84.0), Journal(context).body(date))
+    }
+
+    @Test fun waterAndRemindersPersist() {
+        val journal = Journal(context)
+        journal.addWater(date, 500); journal.addWater(date, 250); journal.addWater(date, -1000)
+        assertEquals(0, journal.water(date))
+        journal.addWater(date, 750)
+        journal.waterGoal = 3000
+        journal.reminders = ReminderSettings(true, setOf(java.time.DayOfWeek.TUESDAY), 7, 15)
+        val reopened = Journal(context)
+        assertEquals(750, reopened.water(date))
+        assertEquals(3000, reopened.waterGoal)
+        assertEquals(ReminderSettings(true, setOf(java.time.DayOfWeek.TUESDAY), 7, 15), reopened.reminders)
+    }
 }
